@@ -93,8 +93,23 @@
 
         @media print {
             body * { visibility: hidden; }
-            #printableCertificateModal, #printableCertificateModal * { visibility: visible; }
-            #printableCertificateModal { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: white !important; }
+            #certificateModal, #printableCertificateModal, #printableCertificateModal * { visibility: visible; }
+            #certificateModal {
+                position: fixed;
+                inset: 0;
+                background: white !important;
+                padding: 0 !important;
+                display: flex !important;
+                align-items: center;
+                justify-content: center;
+            }
+            #printableCertificateModal {
+                position: static;
+                width: 100%;
+                max-width: 100%;
+                box-shadow: none !important;
+                margin: 0 auto;
+            }
             .no-print { display: none !important; }
         }
     </style>
@@ -108,7 +123,7 @@
             <div class="flex items-center justify-between gap-3">
                 
                 <div class="flex items-center gap-3">
-                    <button id="hamburgerBtn" onclick="toggleSidebar()" class="bg-gradient-to-r from-brand-purple to-indigo-600 text-white hover:from-indigo-600 hover:to-brand-purple w-11 h-11 rounded-2xl shadow-md transition-all active:scale-95 flex items-center justify-center font-bold font-cairo">
+                    <button id="hamburgerBtn" onclick="toggleSidebar()" aria-label="فتح القائمة" class="bg-gradient-to-r from-brand-purple to-indigo-600 text-white hover:from-indigo-600 hover:to-brand-purple w-11 h-11 rounded-2xl shadow-md transition-all active:scale-95 flex items-center justify-center font-bold font-cairo">
                         <i class="fa-solid fa-bars text-xl"></i>
                     </button>
 
@@ -117,13 +132,7 @@
                             <i class="fa-solid fa-flask-vial"></i>
                         </div>
                         <div>
-                            <div class="flex items-center gap-1.5">
-                                <h1 class="text-base sm:text-xl font-black text-brand-purple tracking-tight font-cairo leading-tight">أكاديمية العلوم</h1>
-                                <span id="cloudStatusBadge" class="hidden sm:inline-flex items-center gap-1 text-[10px] bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full font-bold border border-emerald-300">
-                                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
-                                    <span>مباشر 📡</span>
-                                </span>
-                            </div>
+                            <h1 class="text-base sm:text-xl font-black text-brand-purple tracking-tight font-cairo leading-tight">أكاديمية العلوم</h1>
                             <p class="text-[10px] sm:text-[11px] text-amber-700 font-bold font-cairo">إشراف المعلمة فاتن اليامي</p>
                         </div>
                     </div>
@@ -163,10 +172,9 @@
                     </button>
                 </div>
 
-                <div class="grid grid-cols-3 gap-1 bg-slate-100 p-1 rounded-2xl text-[11px] font-bold text-center">
-                    <button onclick="switchTab('lessons')" id="tabBtnLessons" class="py-2 rounded-xl bg-white shadow-sm text-brand-purple">الدروس 📚</button>
+                <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-2xl text-xs font-bold text-center">
+                    <button onclick="switchTab('lessons')" id="tabBtnLessons" class="py-2 rounded-xl bg-white shadow-sm text-brand-purple font-bold">الدروس 📚</button>
                     <button onclick="switchTab('quiz')" id="tabBtnQuiz" class="py-2 rounded-xl text-slate-500 hover:text-slate-800">التحديات 🎯</button>
-                    <button onclick="switchTab('heroes')" id="tabBtnHeroes" class="py-2 rounded-xl text-slate-500 hover:text-slate-800">الأبطال 🏆</button>
                 </div>
 
                 <div id="sidebarLessonsList" class="space-y-2 my-2 overflow-y-auto custom-scrollbar flex-grow pr-1">
@@ -233,6 +241,50 @@
                         </div>
                     </div>
 
+                    <div id="interactiveFoodChainsSection" class="hidden bg-white rounded-3xl p-6 shadow-md border-2 border-slate-100 space-y-6">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                            <div class="flex items-center gap-2 text-brand-orange">
+                                <div class="w-10 h-10 rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center text-xl shadow-sm">
+                                    🕸️
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-black font-cairo text-slate-800">مستكشف السلاسل الغذائية وتدفق الطاقة ☀️</h3>
+                                    <p class="text-xs text-slate-500">اختر البيئة لتتعرف كيف تنتقل الطاقة من الشمس عبر المنتجات والمستهلكات والمحللات:</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="foodChainTabs" class="flex items-center gap-2 overflow-x-auto custom-scrollbar pb-2">
+                            <!-- Injected by JS -->
+                        </div>
+
+                        <div id="foodChainDiagramBox" class="bg-gradient-to-br from-amber-50/50 via-orange-50/30 to-emerald-50/40 rounded-3xl p-6 border-2 border-orange-100 space-y-6">
+                            <!-- Injected by JS -->
+                        </div>
+                    </div>
+
+                    <div id="interactiveEarthSection" class="hidden bg-white rounded-3xl p-6 shadow-md border-2 border-slate-100 space-y-6">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                            <div class="flex items-center gap-2 text-amber-700">
+                                <div class="w-10 h-10 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl shadow-sm">
+                                    🌍
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-black font-cairo text-slate-800">مستكشف عمليات وموارد الأرض 🌋</h3>
+                                    <p class="text-xs text-slate-500">اختر المخطط لتستكشف كيف تتغير معالم الأرض وما الموارد التي نجدها فيها:</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="earthProcessTabs" class="flex items-center gap-2 overflow-x-auto custom-scrollbar pb-2">
+                            <!-- Injected by JS -->
+                        </div>
+
+                        <div id="earthProcessDiagramBox" class="bg-gradient-to-br from-stone-50 via-amber-50/40 to-orange-50/30 rounded-3xl p-6 border-2 border-amber-200/70 space-y-6">
+                            <!-- Injected by JS -->
+                        </div>
+                    </div>
+
                     <div class="bg-white rounded-3xl p-6 shadow-md border-2 border-slate-100">
                         <div class="flex items-center justify-between mb-4">
                             <div class="flex items-center gap-2 text-brand-pink">
@@ -249,10 +301,10 @@
                     <div class="bg-gradient-to-r from-amber-400 to-orange-500 rounded-3xl p-6 text-white shadow-lg flex flex-col sm:flex-row items-center justify-between gap-4">
                         <div class="space-y-1 text-center sm:text-right">
                             <h3 class="text-xl font-black font-cairo">هل أنت مستعد للتحدي يا بطل؟ 🎯</h3>
-                            <p class="text-xs text-amber-100">سجّل اسمك الآن واختبر معرفتك لتدخل في لوحة المتميزين المباشرة والمعلمة فاتن اليامي تفتخر بك!</p>
+                            <p class="text-xs text-amber-100">اكتب اسمك الآن وأجب عن أسئلة التحدي لتحصل على شهادة الفخر والاستحقاق باسمك فوراً!</p>
                         </div>
                         <button onclick="switchTab('quiz')" class="px-6 py-3 bg-white text-orange-600 font-black rounded-2xl shadow hover:bg-amber-50 transition-transform active:scale-95 font-cairo shrink-0">
-                            ابدأ التحدي الآن ⭐
+                            ابدأ التحدي واستلم الشهادة 📜
                         </button>
                     </div>
 
@@ -266,7 +318,7 @@
                         </div>
                         <div class="space-y-2">
                             <h3 class="text-2xl font-black text-slate-800 font-cairo">أهلاً بك في تحدي العلوم!</h3>
-                            <p class="text-sm text-slate-500 leading-relaxed">يرجى كتابة اسمك البطل/البطلة قبل البدء بالإجابة لنسجل إنجازك في لوحة المتميزين المباشرة للمعلمة <span class="font-bold text-brand-purple">فاتن اليامي</span> 🌟</p>
+                            <p class="text-sm text-slate-500 leading-relaxed">اكتب اسمك البطل/البطلة قبل البدء بالإجابة لتصدر لك <span class="font-bold text-amber-600">شهادة الفخر والاستحقاق</span> فوراً فور إنهاء التحدي من المعلمة <span class="font-bold text-brand-purple">فاتن اليامي</span> 🌟</p>
                         </div>
 
                         <form onsubmit="handleStartChallenge(event)" class="space-y-4">
@@ -287,7 +339,7 @@
 
                     <div id="quizPlayStep" class="hidden space-y-6">
                         
-                        <div class="bg-gradient-to-r from-purple-600 to-brand-purple rounded-3xl p-6 text-white shadow-md flex items-center justify-between">
+                        <div class="bg-gradient-to-r from-purple-600 to-brand-purple rounded-3xl p-6 text-white shadow-md flex items-center justify-between gap-3 flex-wrap">
                             <div class="flex items-center gap-3">
                                 <div class="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center text-2xl">
                                     🌟
@@ -303,9 +355,14 @@
                         </div>
 
                         <div class="bg-white rounded-3xl p-6 shadow-md border-2 border-slate-100 space-y-5">
-                            <div class="flex items-center justify-between border-b pb-3 border-slate-100">
-                                <span id="quizBadgeUnit" class="text-xs font-bold text-brand-purple bg-purple-50 px-3 py-1 rounded-full">تحدي العلوم</span>
-                                <span id="quizCounterProgress" class="text-xs font-bold text-slate-500">سؤال 1 من 3</span>
+                            <div class="space-y-2 border-b pb-3 border-slate-100">
+                                <div class="flex items-center justify-between gap-2 flex-wrap">
+                                    <span id="quizBadgeUnit" class="text-xs font-bold text-brand-purple bg-purple-50 px-3 py-1 rounded-full">تحدي العلوم</span>
+                                    <span id="quizCounterProgress" class="text-xs font-bold text-slate-500">سؤال 1 من 3</span>
+                                </div>
+                                <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+                                    <div id="quizProgressBar" class="bg-gradient-to-r from-brand-purple to-brand-pink h-full rounded-full transition-all duration-500" style="width: 0%;"></div>
+                                </div>
                             </div>
 
                             <h4 id="quizQuestionText" class="text-lg font-bold text-slate-800 font-cairo leading-relaxed">السؤال يظهر هنا...</h4>
@@ -316,7 +373,17 @@
 
                             <div id="quizFeedbackBox" class="hidden p-4 rounded-2xl text-sm font-bold flex items-center gap-2"></div>
 
-                            <div class="flex justify-between items-center pt-2">
+                            <div id="quizReadyCertBanner" class="hidden p-4 rounded-2xl bg-gradient-to-r from-amber-100 to-orange-100 border-2 border-amber-300 flex flex-col sm:flex-row items-center justify-between gap-3 star-pop">
+                                <div class="flex items-center gap-2 text-amber-900 font-bold text-xs sm:text-sm font-cairo">
+                                    <span class="text-2xl">🎉</span>
+                                    <span>رائع! أنهيت جميع أسئلة التحدي، شهادتك جاهزة الآن!</span>
+                                </div>
+                                <button onclick="finishQuizAndShowCertificate()" class="px-5 py-2.5 bg-gradient-to-r from-amber-500 to-orange-500 text-white font-black text-xs rounded-xl shadow hover:shadow-md transition-transform active:scale-95 font-cairo shrink-0">
+                                    استلام الشهادة الآن 📜
+                                </button>
+                            </div>
+
+                            <div class="flex justify-between items-center pt-2 gap-2">
                                 <button id="prevQBtn" onclick="changeQuizQuestion(-1)" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold disabled:opacity-40">
                                     <i class="fa-solid fa-arrow-right ml-1"></i> السابق
                                 </button>
@@ -328,99 +395,57 @@
 
                     </div>
 
-                </div>
+                    <div id="quizCompleteStep" class="hidden bg-white rounded-3xl p-8 shadow-xl border-4 border-amber-300 text-center space-y-6 max-w-xl mx-auto star-pop">
+                        <div class="w-20 h-20 bg-amber-100 text-amber-500 rounded-3xl flex items-center justify-center text-4xl mx-auto shadow-inner animate-bounce-slow">
+                            🏆
+                        </div>
+                        <div class="space-y-2">
+                            <span class="inline-block bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full">تم إتمام التحدي بنجاح!</span>
+                            <h3 id="completeStudentTitle" class="text-2xl font-black text-slate-800 font-cairo">أحسنت يا بطل العلوم!</h3>
+                            <p id="completeLessonDesc" class="text-sm text-slate-500">أنهيت تحدي الدرس بنجاح، وشهادتك جاهزة للعرض والطباعة فوراً.</p>
+                        </div>
 
-                <div id="viewHeroes" class="hidden space-y-6">
-                    <div class="bg-white rounded-3xl p-6 shadow-lg border-2 border-slate-100 space-y-6">
-                        
-                        <div class="text-center max-w-lg mx-auto space-y-2">
-                            <div class="w-16 h-16 bg-amber-100 text-amber-500 rounded-3xl flex items-center justify-center text-3xl mx-auto shadow-inner">
-                                🏆
+                        <div class="grid grid-cols-2 gap-3 max-w-sm mx-auto">
+                            <div class="bg-purple-50 border border-purple-200 rounded-2xl p-4">
+                                <span class="text-xs font-bold text-purple-600 block">الإجابات الصحيحة</span>
+                                <span id="completeCorrectScore" class="text-xl font-black text-brand-purple font-cairo">0 / 0</span>
                             </div>
-                            <h2 class="text-2xl font-black font-cairo text-slate-800">لوحة المتميزين والأبطال المباشرة 🌟</h2>
-                            <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">لوحة الشرف المشتركة والموحدة أونلاين لأبطال وبطلات الصف الثالث الابتدائي</p>
-                            
-                            <div class="pt-2 flex justify-center gap-2 flex-wrap">
-                                <button onclick="openCertificateModal()" class="inline-flex items-center gap-2 bg-gradient-to-r from-amber-500 to-orange-500 text-white font-black text-xs px-5 py-2.5 rounded-2xl shadow-md hover:shadow-lg transition-transform active:scale-95 font-cairo">
-                                    <i class="fa-solid fa-award text-lg"></i>
-                                    <span>طباعة شهادة التميز للبطل 📜</span>
-                                </button>
-                                <button onclick="toggleTeacherMode()" id="teacherModeToggleBtn" class="inline-flex items-center gap-2 bg-purple-100 text-brand-purple hover:bg-purple-200 font-black text-xs px-4 py-2.5 rounded-2xl shadow-sm transition-all font-cairo">
-                                    <i class="fa-solid fa-chalkboard-user"></i>
-                                    <span id="teacherModeBtnText">وضع تحكم المعلمة 👩‍🏫</span>
-                                </button>
+                            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4">
+                                <span class="text-xs font-bold text-amber-700 block">النجوم المكتسبة</span>
+                                <span id="completeStarsScore" class="text-xl font-black text-amber-600 font-cairo">0 ⭐</span>
                             </div>
                         </div>
 
-                        <div id="topHeroesPodium" class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-                            <!-- Podium loaded via JS -->
+                        <div class="flex flex-col sm:flex-row gap-3 justify-center pt-2">
+                            <button onclick="openCertificateModal()" class="px-6 py-3.5 bg-gradient-to-r from-amber-500 to-orange-500 text-white font-black text-sm rounded-2xl shadow-lg hover:shadow-xl transition-transform active:scale-95 font-cairo flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-award text-lg"></i>
+                                <span>عرض وطباعة الشهادة 📜</span>
+                            </button>
+                            <button onclick="restartCurrentLessonQuiz()" class="px-5 py-3.5 bg-purple-100 hover:bg-purple-200 text-brand-purple font-bold text-sm rounded-2xl transition-colors font-cairo flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-rotate-right"></i>
+                                <span>إعادة التحدي</span>
+                            </button>
                         </div>
 
-                        <div class="space-y-3 pt-4 border-t border-slate-100">
-                            <div class="flex justify-between items-center">
-                                <h3 class="font-black text-slate-800 text-base font-cairo flex items-center gap-2">
-                                    <i class="fa-solid fa-medal text-amber-500"></i>
-                                    قائمة المشاركات والنجوم المحدثة فورياً:
-                                </h3>
-                                <button onclick="openResetConfirmModal()" class="text-[11px] text-rose-500 hover:text-rose-700 font-bold bg-rose-50 px-2.5 py-1 rounded-xl transition-colors">
-                                    إعادة ضبط القائمة 🔄
-                                </button>
-                            </div>
-
-                            <div id="fullHeroesList" class="space-y-2">
-                                <!-- Dynamic Heroes List -->
-                            </div>
+                        <div class="flex items-center justify-center gap-4 pt-2 border-t border-slate-100 text-xs font-bold">
+                            <button onclick="switchTab('lessons')" class="text-slate-500 hover:text-brand-purple transition-colors">
+                                <i class="fa-solid fa-book-open ml-1"></i>العودة إلى الدروس
+                            </button>
+                            <span class="text-slate-300">|</span>
+                            <button onclick="resetStudentName()" class="text-slate-500 hover:text-brand-purple transition-colors">
+                                <i class="fa-solid fa-user-pen ml-1"></i>تغيير اسم الطالب
+                            </button>
                         </div>
-
                     </div>
+
                 </div>
 
             </main>
         </div>
     </div>
 
-    <!-- Edit Hero Modal -->
-    <div id="editHeroModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl p-6 sm:p-8 max-w-sm w-full border-2 border-slate-200 shadow-2xl text-center space-y-4">
-            <div class="w-14 h-14 bg-purple-100 text-brand-purple rounded-2xl flex items-center justify-center text-2xl mx-auto">
-                <i class="fa-solid fa-user-pen"></i>
-            </div>
-            <h3 class="text-lg font-black font-cairo text-slate-800">تعديل بيانات البطل ✏️</h3>
-            
-            <form onsubmit="saveHeroEdit(event)" class="space-y-3 text-right">
-                <input type="hidden" id="editHeroOriginalName">
-                <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1 font-cairo">اسم الطالب / الطالبة:</label>
-                    <input type="text" id="editHeroNameInput" required class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-brand-purple focus:outline-none text-slate-800 font-bold font-cairo text-xs">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1 font-cairo">عدد النجوم (النقاط):</label>
-                    <input type="number" id="editHeroStarsInput" min="0" required class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-brand-purple focus:outline-none text-slate-800 font-bold font-cairo text-xs">
-                </div>
-                <div class="flex gap-2 pt-2">
-                    <button type="submit" class="flex-1 py-2.5 bg-brand-purple hover:bg-indigo-700 text-white font-bold text-xs rounded-xl shadow font-cairo">حفظ التعديلات</button>
-                    <button type="button" onclick="closeEditHeroModal()" class="flex-1 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-xs rounded-xl font-cairo">إلغاء</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <div id="resetConfirmModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl p-6 max-w-sm w-full border-2 border-slate-200 shadow-2xl text-center space-y-4">
-            <div class="w-14 h-14 bg-rose-100 text-rose-500 rounded-2xl flex items-center justify-center text-2xl mx-auto">
-                <i class="fa-solid fa-triangle-exclamation"></i>
-            </div>
-            <h3 class="text-lg font-black font-cairo text-slate-800">إعادة ضبط اللوحة المباشرة؟</h3>
-            <p class="text-xs text-slate-500 leading-relaxed font-tajawal">سيتم مسح أسماء المشاركين والجمهور لبدء مسابقة تفاعلية جديدة.</p>
-            <div class="flex gap-2 pt-2">
-                <button onclick="executeResetLeaderboard()" class="flex-1 py-2.5 bg-rose-500 hover:bg-rose-600 text-white font-bold text-xs rounded-xl shadow font-cairo">نعم، إعادة الضبط</button>
-                <button onclick="closeResetConfirmModal()" class="flex-1 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-xs rounded-xl font-cairo">إلغاء</button>
-            </div>
-        </div>
-    </div>
-
     <div id="certificateModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div id="printableCertificateModal" class="bg-white rounded-3xl p-6 sm:p-10 max-w-2xl w-full border-8 border-amber-300 shadow-2xl relative text-center space-y-6">
+        <div id="printableCertificateModal" class="bg-white rounded-3xl p-6 sm:p-10 max-w-2xl w-full border-8 border-amber-300 shadow-2xl relative text-center space-y-5">
             <button onclick="closeCertificateModal()" class="no-print absolute top-4 left-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center">
                 <i class="fa-solid fa-xmark"></i>
             </button>
@@ -437,22 +462,32 @@
                 <p class="text-xs text-brand-purple font-bold">أكاديمية العلوم - الصف الثالث الابتدائي</p>
             </div>
 
-            <div class="space-y-4 py-2">
+            <div class="space-y-3 py-2">
                 <p class="text-sm text-slate-700 leading-relaxed font-bold">
-                    تشهد المعلمة <span class="text-brand-purple text-base font-black">فاتن اليامي</span> بأنه تم تتويج الطالب / الطالبة البطل:
+                    تشهد المعلمة <span class="text-brand-purple text-base font-black">فاتن اليامي</span> بأنه تم منح هذه الشهادة للطالب / الطالبة البطل:
                 </p>
-                <div class="bg-amber-50 py-3 rounded-2xl border-2 border-amber-300">
+                <div class="bg-amber-50 py-3 px-4 rounded-2xl border-2 border-amber-300">
                     <h3 id="certStudentName" class="text-2xl font-black text-amber-900 font-cairo">بطل العلوم الفائق</h3>
                 </div>
-                <p class="text-xs text-slate-600 leading-relaxed">
-                    نظير التميز والتفوق العلمي في حل التحديات والمسابقات التفاعلية لأكاديمية العلوم وجمع النجوم بجد واجتهاد!
+                <p id="certPraiseText" class="text-xs text-slate-600 leading-relaxed">
+                    نظير التميز والتفوق العلمي في إتمام تحدي درس:
+                </p>
+                <div class="inline-block bg-purple-50 border border-purple-200 px-4 py-1.5 rounded-full">
+                    <span id="certLessonTitle" class="text-sm font-black text-brand-purple font-cairo">تحدي العلوم</span>
+                </div>
+                <p id="certScoreSummary" class="text-xs font-bold text-emerald-700 pt-1">
+                    وحصوله على النجوم بجد واجتهاد!
                 </p>
             </div>
 
-            <div class="grid grid-cols-2 gap-4 pt-6 border-t-2 border-amber-200 text-xs">
+            <div class="grid grid-cols-3 gap-3 pt-5 border-t-2 border-amber-200 text-xs">
                 <div>
                     <span class="block text-slate-400 font-bold">معلمة المادة</span>
                     <span class="font-black text-slate-800 text-sm font-cairo">أ. فاتن اليامي 👩‍🏫</span>
+                </div>
+                <div>
+                    <span class="block text-slate-400 font-bold">التاريخ</span>
+                    <span id="certDate" class="font-black text-slate-800 text-xs sm:text-sm font-cairo">-</span>
                 </div>
                 <div>
                     <span class="block text-slate-400 font-bold">المدرسة</span>
@@ -460,10 +495,13 @@
                 </div>
             </div>
 
-            <div class="no-print pt-2 flex justify-center gap-3">
+            <div class="no-print pt-2 flex justify-center gap-3 flex-wrap">
                 <button onclick="window.print()" class="px-6 py-3 bg-amber-500 hover:bg-amber-600 text-white font-black rounded-2xl shadow-lg transition-transform active:scale-95 font-cairo flex items-center gap-2">
                     <i class="fa-solid fa-print"></i>
                     <span>طباعة الشهادة الآن</span>
+                </button>
+                <button onclick="closeCertificateModal()" class="px-5 py-3 bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold rounded-2xl transition-colors font-cairo">
+                    إغلاق
                 </button>
             </div>
         </div>
@@ -473,79 +511,11 @@
         <div class="max-w-7xl mx-auto px-4 text-center text-slate-500 text-xs sm:text-sm space-y-1">
             <p class="font-bold text-slate-800 font-cairo">أكاديمية العلوم - الصف الثالث الابتدائي 🚀</p>
             <p>إشراف المعلمة: <span class="font-bold text-brand-purple">فاتن اليامي</span> | <span class="font-bold text-brand-blue">مدرسة هيا بنت عبد العزيز للطفولة المبكرة</span></p>
-            <p class="text-slate-400 text-[11px] pt-1">منصة تعليمية تفاعلية ومبتكرة بذاكرة سحابية موحدة © 2026</p>
+            <p class="text-slate-400 text-[11px] pt-1">منصة تعليمية تفاعلية ومبتكرة لطلاب وطالبات الصف الثالث الابتدائي © 2026</p>
         </div>
     </footer>
 
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-        let db = null;
-        let auth = null;
-        let currentUser = null;
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'science-academy-3rd-grade';
-        let isTeacherModeActive = false;
-
-        async function initFirebase() {
-            try {
-                const firebaseConfig = typeof __firebase_config !== 'undefined' 
-                    ? JSON.parse(__firebase_config) 
-                    : {
-                        apiKey: "AIzaSyDemoKeyOnly",
-                        authDomain: "demo.firebaseapp.com",
-                        projectId: "demo-project",
-                        storageBucket: "demo.appspot.com",
-                        messagingSenderId: "123456789",
-                        appId: "1:123456789:web:123456"
-                    };
-
-                const app = initializeApp(firebaseConfig);
-                auth = getAuth(app);
-                db = getFirestore(app);
-
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    const userCred = await signInWithCustomToken(auth, __initial_auth_token);
-                    currentUser = userCred.user;
-                } else {
-                    const userCred = await signInAnonymously(auth);
-                    currentUser = userCred.user;
-                }
-
-                document.getElementById('cloudStatusBadge')?.classList.remove('hidden');
-                setupLeaderboardListener();
-            } catch (err) {
-                console.warn("Firebase running in offline fallback mode:", err);
-            }
-        }
-
-        function setupLeaderboardListener() {
-            if (!db || !currentUser) return;
-            const heroesCol = collection(db, 'artifacts', appId, 'public', 'data', 'heroes');
-            
-            onSnapshot(heroesCol, (snapshot) => {
-                let loadedHeroes = [];
-                snapshot.forEach((docSnap) => {
-                    const data = docSnap.data();
-                    if (data && data.name) {
-                        loadedHeroes.push(data);
-                    }
-                });
-                
-                loadedHeroes.sort((a, b) => (b.stars || 0) - (a.stars || 0));
-                heroesLeaderboard = loadedHeroes;
-                
-                try {
-                    localStorage.setItem('academy_heroes_data', JSON.stringify(heroesLeaderboard));
-                } catch (e) {}
-
-                renderLeaderboard();
-            }, (error) => {
-                console.error("Cloud listener error:", error);
-            });
-        }
-
+    <script>
         const scienceLessons = [
             {
                 id: 'living_things',
@@ -878,26 +848,684 @@
                         explain: 'التحول هو التغير الكبير والمفاجئ في شكل الكائن مثل التحول لدى الضفادع والفراشات!'
                     }
                 ]
+            },
+            {
+                id: 'food_chains',
+                unit: 'الوحدة الثانية: النظام البيئي',
+                title: 'السلاسل والشبكات الغذائية',
+                emoji: '🕸️',
+                gradient: 'from-amber-500 via-orange-500 to-rose-500',
+                desc: 'نتعرف على الموطن والنظام البيئي، ودور المنتجات والمستهلكات والمحللات، وكيف تتدفق الطاقة في السلاسل والشبكات الغذائية على اليابسة وفي الماء.',
+                summary: [
+                    { title: 'الموطن', icon: '🏡', text: 'مكان يعيش فيه المخلوق الحي وتوجد فيه حاجاته الأساسية من غذاء وماء ومأوى.' },
+                    { title: 'النظام البيئي', icon: '🌍', text: 'المخلوقات الحية والأشياء غير الحية (الشمس، التربة، الماء، الهواء) التي تتشارك في الموطن ويوجد بينها تفاعل، وقد يكون صغيراً كبركة أو جذع شجرة.' },
+                    { title: 'المنتجات', icon: '🌿', text: 'مخلوقات حية تصنع غذاءها بنفسها مستخدمةً ضوء الشمس، مثل الأعشاب والنباتات والطحالب.' },
+                    { title: 'المستهلكات', icon: '🦁', text: 'مخلوقات حية تأكل مخلوقات أخرى لتحصل على الطاقة؛ فمنها آكلات أعشاب (كالجراد)، وآكلات لحوم (كالأفاعي)، وحيوانات قارتة تأكل النباتات والحيوانات معاً.' },
+                    { title: 'المحللات', icon: '🪱', text: 'مخلوقات حية تحلل بقايا المخلوقات الميتة وتعيدها إلى التربة كأملاح معدنية، ومنها البكتيريا والديدان والفطريات.' },
+                    { title: 'السلسلة والشبكة الغذائية', icon: '🕸️', text: 'السلسلة الغذائية ترتيب لمخلوقات يعتمد كل منها على الآخر في تغذيه، أما الشبكة الغذائية فهي مجموعة سلاسل غذائية مترابطة.' }
+                ],
+                foodChains: [
+                    {
+                        id: 'land_chain',
+                        name: 'سلسلة غذائية على اليابسة',
+                        env: 'البيئة البرية (اليابسة)',
+                        emoji: '🌾',
+                        steps: [
+                            { step: '1', role: 'مصدر الطاقة', title: 'ضوء الشمس', desc: 'تمد الشمس المخلوقات الحية بالطاقة الضوئية لبدء السلسلة الغذائية.', icon: '☀️' },
+                            { step: '2', role: 'مُنتِج', title: 'الأعشاب', desc: 'تصنع النباتات غذاءها بنفسها باستخدام ضوء الشمس والماء والهواء.', icon: '🌿' },
+                            { step: '3', role: 'مُستهلك (آكل أعشاب)', title: 'الجراد', desc: 'يتغذى الجراد على الأعشاب ليحصل على الطاقة اللازمة لحياته.', icon: '🦗' },
+                            { step: '4', role: 'مُستهلك (آكل لحوم)', title: 'السحلية أو الضفدع', desc: 'تتغذى على الحشرات كالجراد وتنتقل إليها الطاقة.', icon: '🦎' },
+                            { step: '5', role: 'مُحللات', title: 'الديدان والبكتيريا', desc: 'تحلل بقايا الكائنات الميتة وتعيد الأملاح المعدنية إلى التربة.', icon: '🪱' }
+                        ]
+                    },
+                    {
+                        id: 'pond_chain',
+                        name: 'سلسلة غذائية في بركة',
+                        env: 'النظام البيئي المائي (البركة)',
+                        emoji: '💧',
+                        steps: [
+                            { step: '1', role: 'مصدر الطاقة', title: 'ضوء الشمس', desc: 'يصل ضوء الشمس إلى سطح البركة ويمد النباتات المائية بالطاقة.', icon: '☀️' },
+                            { step: '2', role: 'مُنتِج مائي', title: 'الطحالب والنباتات', desc: 'تستخدم الطحالب ضوء الشمس لصنع الغذاء داخل البركة.', icon: '🌱' },
+                            { step: '3', role: 'مُستهلك صغير', title: 'يرقات الحشرات والأسماك', desc: 'تتغذى الأسماك الصغيرة على الطحالب والنباتات المائية.', icon: '🐟' },
+                            { step: '4', role: 'مُستهلك', title: 'الضفدع', desc: 'يتغذى الضفدع على الحشرات والأسماك الصغيرة في البركة.', icon: '🐸' },
+                            { step: '5', role: 'مُستهلك مفترس', title: 'طائر مالك الحزين', desc: 'يصطاد الضفادع والأسماك من البركة للحصول على الغذاء والطاقة.', icon: '🦩' }
+                        ]
+                    }
+                ],
+                vocab: [
+                    { term: 'الموطن', def: 'مكان يعيش فيه المخلوق الحي وتوجد فيه حاجاته الأساسية.' },
+                    { term: 'النظام البيئي', def: 'المخلوقات الحية وغير الحية التي تتشارك في الموطن ويوجد بينها تفاعل.' },
+                    { term: 'المنتجات', def: 'مخلوقات حية تصنع غذاءها بنفسها باستخدام ضوء الشمس كالنباتات.' },
+                    { term: 'المستهلكات', def: 'مخلوقات حية لا تصنع غذاءها بنفسها وتعتمد على أكل مخلوقات أخرى.' },
+                    { term: 'المحللات', def: 'مخلوقات حية تحلل البقايا الميتة وتعيدها للتربة كالبكتيريا والديدان.' },
+                    { term: 'السلسلة الغذائية', def: 'ترتيب لمخلوقات حية يعتمد كل واحد منها على الآخر في تغذيه.' },
+                    { term: 'الشبكة الغذائية', def: 'مجموعة من السلاسل الغذائية المترابطة في النظام البيئي.' },
+                    { term: 'الحيوانات القارتة', def: 'حيوانات مزدوجة التغذي تأكل النباتات والحيوانات معاً.' }
+                ],
+                quiz: [
+                    {
+                        question: 'ما المقصود بالموطن؟',
+                        options: ['مكان يعيش فيه المخلوق الحي وتوجد فيه حاجاته', 'أداة تُستخدم لرؤية الخلايا', 'مجموعة من البذور الجافة', 'حيوان يأكل اللحوم فقط'],
+                        correct: 0,
+                        explain: 'الموطن هو المكان الذي يعيش فيه المخلوق الحي وتتوفر فيه حاجاته من ماء وغذاء ومأوى!'
+                    },
+                    {
+                        question: 'مم يتكون النظام البيئي؟',
+                        options: ['النباتات الخضراء فقط', 'المخلوقات الحية والأشياء غير الحية التي تتشارك الموطن وتتفاعل معاً', 'الصخور والرمال فقط', 'الحيوانات المفترسة فقط'],
+                        correct: 1,
+                        explain: 'يشمل النظام البيئي المخلوقات الحية وغير الحية (كالشمس والماء والتربة) المتفاعلة في الموطن!'
+                    },
+                    {
+                        question: 'أي المخلوقات الحية التالية يُعد من المنتجات؟',
+                        options: ['الجراد', 'طائر مالك الحزين', 'الأعشاب والنباتات الخضراء', 'الديدان'],
+                        correct: 2,
+                        explain: 'النباتات والأعشاب هي المنتجات لأنها تصنع غذاءها بنفسها بضوء الشمس!'
+                    },
+                    {
+                        question: 'تُسمى الحيوانات التي تأكل النباتات والحيوانات معاً بـ:',
+                        options: ['الحيوانات القارتة (مزدوجة التغذي)', 'المنتجات', 'المحللات', 'الصخور الحية'],
+                        correct: 0,
+                        explain: 'الحيوانات القارتة هي التي تتغذى على النباتات والحيوانات معاً!'
+                    },
+                    {
+                        question: 'ما دور المحللات مثل البكتيريا والديدان في النظام البيئي؟',
+                        options: ['صنع الغذاء من ضوء الشمس', 'تحليل بقايا المخلوقات الميتة وإعادتها للتربة', 'التحول إلى صخور صلبة', 'نقل حبوب اللقاح فقط'],
+                        correct: 1,
+                        explain: 'المحللات تفكك البقايا الميتة وتحولها إلى أملاح معدنية تفيد التربة والنباتات!'
+                    },
+                    {
+                        question: 'ما هي الشبكة الغذائية؟',
+                        options: ['نبات ينمو في الماء', 'نوع من أنواع الجذور', 'مجموعة من السلاسل الغذائية المترابطة', 'أداة لحماية الطيور'],
+                        correct: 2,
+                        explain: 'الشبكة الغذائية تتكون من عدة سلاسل غذائية مترابطة ومتداخلة في النظام البيئي!'
+                    },
+                    {
+                        question: 'من أين تحصل النباتات (المنتجات) على الطاقة لصنع غذائها؟',
+                        options: ['من ضوء الشمس', 'من أكل الحشرات', 'من الديدان فقط', 'من الصخور'],
+                        correct: 0,
+                        explain: 'تعتمد المنتجات على ضوء الشمس كمصدر أساسي للطاقة لصنع غذائها!'
+                    }
+                ]
+            },
+            {
+                id: 'adaptation',
+                unit: 'الوحدة الثانية: النظام البيئي',
+                title: 'التكيف',
+                emoji: '🐪',
+                gradient: 'from-yellow-500 via-amber-600 to-orange-600',
+                desc: 'نكتشف التراكيب والسلوكيات المدهشة التي وهبها الله للنباتات والحيوانات لتبقى حية في الصحراء والبحار والمحيطات، ومفهوم التخفي والهجرة.',
+                summary: [
+                    { title: 'ما التكيف؟', icon: '🧬', text: 'تركيب في جسم المخلوق الحي أو سلوك يساعده على البقاء حياً في بيئته (للغذاء، أو الحركة، أو الحماية).' },
+                    { title: 'التخفي (التمويه)', icon: '🐍', text: 'أن يتخذ الحيوان لون وشكل البيئة التي يعيش فيها ليختفي عن الأعداء أو الفريسة، مثل الثعبان.' },
+                    { title: 'تكيفات الجمل في الصحراء', icon: '🐪', text: 'يمتلك خفين عريضين للمشي على الرمال دون الغوص، وشفة مشقوقة لتناول النباتات الشوكية، ويتحمل العطش والحرارة.' },
+                    { title: 'تكيفات نباتات الصحراء', icon: '🌵', text: 'تمتلك جذوراً ممتدة لامتصاص أكبر كمية من المطر، وسيقاناً وأوراقاً تخزن الماء، وأشواكاً تحميها من الحيوانات العطشى.' },
+                    { title: 'تكيفات الحيوانات للدفاع والغذاء', icon: '🦔', text: 'للأسد والدب مخالب حادة للصيد، وللحصان أضراس مسطحة لمضغ العشب، وللقنفذ أشواك حادة تحميه من الأعداء.' },
+                    { title: 'تكيفات البحار والمحيطات', icon: '🐬', text: 'بعض الأعشاب البحرية لها أكياس هوائية لتطفو قرب ضوء الشمس، وتمتلك الدلافين زعانف للسباحة، وتهاجر بعض الحيوانات بحثاً عن الدفء والغذاء.' }
+                ],
+                vocab: [
+                    { term: 'التكيف', def: 'تركيب أو سلوك يساعد المخلوق الحي على البقاء حياً في بيئته.' },
+                    { term: 'التخفي (التمويه)', def: 'اتخاذ الحيوان لون وشكل بيئته للاختفاء عن الأعداء.' },
+                    { term: 'الهجرة', def: 'انتقال الحيوانات من بيئة باردة أو فقيرة الغذاء إلى بيئة دافئة وغنية بالغذاء.' },
+                    { term: 'تكيف تركيبي', def: 'جزء أو صفة في جسم المخلوق الحي كالخفين لدى الجمل أو الأشواك في الصبار.' },
+                    { term: 'الأكياس الهوائية', def: 'تراكيب في بعض الأعشاب البحرية تساعدها على الطفو نحو ضوء الشمس.' },
+                    { term: 'المخالب والأشواك', def: 'تكيفات تساعد الحيوانات على الصيد أو حماية نفسها من الأعداء.' }
+                ],
+                quiz: [
+                    {
+                        question: 'ما المقصود بالتكيف؟',
+                        options: ['تحول النبات إلى صخر', 'تركيب أو سلوك يساعد المخلوق الحي على البقاء حياً في بيئته', 'سقوط المطر بغزارة', 'تلوث الهواء بالدخان'],
+                        correct: 1,
+                        explain: 'التكيف هو صفة تركيبية أو سلوكية تمكّن المخلوق الحي من العيش والبقاء في بيئته!'
+                    },
+                    {
+                        question: 'كيف يساعد الخفان العريضان الجمل على العيش في الصحراء؟',
+                        options: ['يساعدانه على المشي على الرمال دون الغوص فيها', 'يساعدانه على السباحة السريعة', 'يخزن فيهما البذور', 'يساعدانه على الطيران'],
+                        correct: 0,
+                        explain: 'يمنع الخف العريض غوص قدمي الجمل في رمال الصحراء الناعمة!'
+                    },
+                    {
+                        question: 'ماذا يُسمى اتخاذ الحيوان لون وشكل بيئته للاختفاء عن الأعداء؟',
+                        options: ['التلقيح', 'الإنبات', 'التخفي (التمويه)', 'التنافس'],
+                        correct: 2,
+                        explain: 'التخفي يساعد الحيوانات مثل الثعبان على الاختفاء عن الأعداء في بيئتها!'
+                    },
+                    {
+                        question: 'لماذا تمتلك النباتات الصحراوية جذوراً ممتدة وأشواكاً؟',
+                        options: ['لتصنع الغذاء في الليل فقط', 'لامتصاص أكبر كمية من الماء وحماية نفسها من الحيوانات', 'لتطير مع الرياح', 'لتنمو في أعماق البحر'],
+                        correct: 1,
+                        explain: 'الجذور الممتدة تمتص مياه المطر القليلة، والأشواك تحمي النبات من الحيوانات العطشى!'
+                    },
+                    {
+                        question: 'كيف تبقى بعض الأعشاب البحرية طافية قرب سطح الماء لتحصل على ضوء الشمس؟',
+                        options: ['بواسطة أكياس هوائية', 'بواسطة الأجنحة', 'بواسطة الأشواك', 'بواسطة المخالب'],
+                        correct: 0,
+                        explain: 'الأكياس الهوائية تجعل الأعشاب البحرية تطفو نحو سطح الماء لتمتص ضوء الشمس!'
+                    },
+                    {
+                        question: 'ما وظيفة الأشواك الحادة لدى القنفذ؟',
+                        options: ['تساعده على السباحة', 'تمتص الماء من التربة', 'حمايته من الأعداء', 'تساعده على الطيران'],
+                        correct: 2,
+                        explain: 'تمثل الأشواك الحادة تكيفاً وقائياً يحمي القنفذ من الحيوانات المفترسة!'
+                    }
+                ]
+            },
+            {
+                id: 'living_change_env',
+                unit: 'الوحدة الثانية: النظام البيئي',
+                title: 'المخلوقات الحية تغير بيئاتها',
+                emoji: '🌳',
+                gradient: 'from-teal-500 via-emerald-600 to-green-700',
+                desc: 'كيف تغير المخلوقات الحية والإنسان بيئاتها لتلبية حاجاتها، ومفهوم التنافس والتلوث، وأجمل الطرق لحماية بيئتنا الغالية.',
+                summary: [
+                    { title: 'المخلوقات تغير البيئة', icon: '🐦', text: 'تغير المخلوقات الحية بيئاتها لتلبية حاجاتها؛ فالطيور تبني الأعشاش، والعناكب تنسج الشبكات، والنباتات تمتص الماء من التربة.' },
+                    { title: 'دور المحللات الكبير', icon: '🍄', text: 'تُحدث البكتيريا والفطريات تغييرات كبيرة بتحليل أوراق الأشجار والمواد الميتة وإضافة أملاح معدنية تخصب التربة.' },
+                    { title: 'التنافس على الموارد', icon: '⚔️', text: 'عندما تكون الموارد (الغذاء، الماء، الضوء، المكان) محدودة يحدث تنافس؛ فالأشجار العالية تحجب الضوء عن النباتات الصغيرة.' },
+                    { title: 'الإنسان يغير البيئة', icon: '🪓', text: 'يغير الناس بيئاتهم أكثر من أي مخلوق آخر؛ فقطع الأشجار والاحتطاب يهددها بالزوال ويسبب انجراف التربة.' },
+                    { title: 'التلوث', icon: '🏭', text: 'يحدث التلوث عند إضافة مواد ضارة مثل النفايات والدخان إلى الماء أو الهواء أو التربة مما يؤذي المخلوقات الحية.' },
+                    { title: 'كيف نحمي بيئتنا؟', icon: '♻️', text: 'نحافظ على البيئة بعدة طرق أهمها: التشجير (زراعة الأشجار)، والترشيد، وإعادة الاستخدام، والتدوير.' }
+                ],
+                vocab: [
+                    { term: 'التنافس', def: 'استخدام أكثر من مخلوق حي للموارد المحدودة نفسها كالماء والغذاء والضوء.' },
+                    { term: 'التلوث', def: 'إضافة مواد ضارة إلى البيئة (الماء أو الهواء أو التربة).' },
+                    { term: 'التشجير', def: 'زراعة الأشجار للمحافظة على البيئة وزيادة الغطاء النباتي.' },
+                    { term: 'الترشيد', def: 'التقليل من استخدام الموارد والمواد لتقليل النفايات وحماية البيئة.' },
+                    { term: 'إعادة الاستخدام', def: 'استعمال الشيء أكثر من مرة بدلاً من رميه بعد الاستخدام الأول.' },
+                    { term: 'التدوير', def: 'إعادة تصنيع المواد المستعملة لصنع أشياء ومنتجات جديدة.' }
+                ],
+                quiz: [
+                    {
+                        question: 'كيف تغير الطيور والعناكب بيئاتها لتلبية حاجاتها؟',
+                        options: ['تبني الطيور الأعشاش وتنسج العناكب الشبكات', 'تقطع الأشجار بالمنشار', 'تصنع السدود من الحديد', 'تُحدث حرائق في الغابات'],
+                        correct: 0,
+                        explain: 'الطيور تبني أعشاشاً لتأوي صغارها والعناكب تنسج شبكات لصيد الحشرات!'
+                    },
+                    {
+                        question: 'ما التغيير المفيد الذي تُحدثه البكتيريا والفطريات في الغابة؟',
+                        options: ['حجب ضوء الشمس عن النباتات', 'تحليل الأوراق والمواد الميتة وإضافة أملاح معدنية للتربة', 'تلوث الهواء بالدخان', 'تدمير أعشاش الطيور'],
+                        correct: 1,
+                        explain: 'تحول المحللات المواد الميتة إلى أملاح معدنية غنية تساعد النباتات على النمو!'
+                    },
+                    {
+                        question: 'ماذا يحدث عندما تتشارك النباتات والحيوانات في موارد محدودة كالماء والضوء؟',
+                        options: ['تختفي التربة فوراً', 'تتوقف عن النمو جميعها فوراً', 'تتنافس عليها للبقاء', 'تتحول إلى ماء'],
+                        correct: 2,
+                        explain: 'عندما تصبح الموارد محدودة تتنافس المخلوقات الحية للحصول عليها!'
+                    },
+                    {
+                        question: 'أي الممارسات التالية تضر بالبيئة التي نعيش فيها؟',
+                        options: ['زراعة الأشجار', 'رمي النفايات وقطع الأشجار (الاحتطاب)', 'إعادة الاستخدام', 'ترشيد استهلاك الماء'],
+                        correct: 1,
+                        explain: 'رمي النفايات يلوث البيئة، وقطع الأشجار يهددها بالزوال ويسبب انجراف التربة!'
+                    },
+                    {
+                        question: 'ماذا يُسمى إضافة مواد ضارة إلى الماء أو الهواء أو التربة؟',
+                        options: ['التلوث', 'التدوير', 'التشجير', 'التكيف'],
+                        correct: 0,
+                        explain: 'التلوث هو إدخال مواد ضارة إلى مكونات البيئة كالماء أو الهواء أو التربة!'
+                    },
+                    {
+                        question: 'أي مما يلي يُعد من طرق حماية الإنسان للبيئة؟',
+                        options: ['الاحتطاب الجائر', 'حرق النفايات في الغابات', 'التشجير والترشيد وإعادة الاستخدام والتدوير', 'تلوث الأنهار'],
+                        correct: 2,
+                        explain: 'التشجير والترشيد وإعادة الاستخدام والتدوير تحمي بيئتنا وتحفظ مواردها!'
+                    }
+                ]
+            },
+            {
+                id: 'changes_affect_living',
+                unit: 'الوحدة الثانية: النظام البيئي',
+                title: 'تغيرات تؤثر في المخلوقات الحية',
+                emoji: '🔥',
+                gradient: 'from-rose-500 via-red-500 to-amber-600',
+                desc: 'نتعرف على التغيرات والكوارث الطبيعية كالفيضانات والجفاف والحرائق، وكيف تستجيب المخلوقات الحية لها، وما معنى المهدد بالانقراض والمنقرض.',
+                summary: [
+                    { title: 'الفيضانات', icon: '🌊', text: 'تحدث بسبب الأمطار الغزيرة المستمرة فتغمر اليابسة وتُلحق الضرر ببعض المخلوقات وتغير مواطنها.' },
+                    { title: 'الجفاف', icon: '🏜️', text: 'يحدث لفترة زمنية طويلة عند توقف سقوط الأمطار، فتموت النباتات ويقل الماء والغذاء للحيوانات.' },
+                    { title: 'الحرائق والأمراض', icon: '🔥', text: 'تتلف الحرائق النباتات وتدمر مواطن الحيوانات وتلوث الهواء بالدخان، ويمكن لنباتات جديدة أن تنمو بعد الحريق، كما تسبب بعض الأمراض موت المخلوقات.' },
+                    { title: 'استجابة الحيوانات للتغيرات', icon: '🐘', text: 'تهاجر بعض الحيوانات (كالفيلة والحمار الوحشي) بحثاً عن الماء والغذاء، وبعضها مثل الضفدع يدفن نفسه في الطين عند الجفاف.' },
+                    { title: 'الحيوانات المهددة بالانقراض', icon: '🦌', text: 'يصبح المخلوق مهدداً بالانقراض إذا تبقى عدد قليل جداً من أفراده؛ مثل طائر الحبارى وغزال الريم بسبب الصيد الجائر وتدهور البيئة.' },
+                    { title: 'الانقراض', icon: '🦕', text: 'عندما لا تستطيع المخلوقات التكيف أو الهجرة ولا يبقى أي فرد من نوعها على قيد الحياة تُسمى حيوانات منقرضة.' }
+                ],
+                vocab: [
+                    { term: 'الفيضان', def: 'تغير طبيعي يحدث بسبب هطول الأمطار الغزيرة المستمرة.' },
+                    { term: 'الجفاف', def: 'فترة زمنية طويلة تتوقف فيها الأمطار عن السقوط.' },
+                    { term: 'الهجرة', def: 'انتقال الحيوانات إلى مواطن جديدة بحثاً عن الماء والغذاء عند تغير البيئة.' },
+                    { term: 'مهدد بالانقراض', def: 'مخلوق حي تبقى عدد قليل جداً من أفراده مثل غزال الريم وطائر الحبارى.' },
+                    { term: 'المنقرض', def: 'المخلوق الحي الذي لم يبقَ من نوعه أي فرد على قيد الحياة.' },
+                    { term: 'الصيد الجائر', def: 'صيد الحيوانات بأعداد كبيرة مما يهددها بالانقراض والزوال.' }
+                ],
+                quiz: [
+                    {
+                        question: 'ماذا يُسمى توقف سقوط الأمطار لفترة زمنية طويلة؟',
+                        options: ['الفيضان', 'الجفاف', 'التشجير', 'التلقيح'],
+                        correct: 1,
+                        explain: 'الجفاف يحدث عند انقطاع الأمطار لفترة طويلة فيؤدي لنقص الماء وموت النباتات!'
+                    },
+                    {
+                        question: 'ماذا يحدث بسبب الأمطار الغزيرة المستمرة؟',
+                        options: ['الفيضان', 'الجفاف', 'الانقراض الفوري للنباتات المائية', 'التكيف التركيبي'],
+                        correct: 0,
+                        explain: 'الأمطار الغزيرة المستمرة تسبب الفيضانات التي تغير شكل البيئة ومواطن الكائنات!'
+                    },
+                    {
+                        question: 'كيف تستجيب بعض الحيوانات مثل الضفادع عند حدوث الجفاف؟',
+                        options: ['تطير إلى الجبال العالية', 'تتحول إلى صخور', 'تدفن نفسها في الطين حتى تعود الرطوبة', 'تصنع غذاءها بضوء الشمس'],
+                        correct: 2,
+                        explain: 'يدفن الضفدع نفسه في الطين أثناء الجفاف ويبقى ساكناً حتى تعود الرطوبة!'
+                    },
+                    {
+                        question: 'ما سبب تهديد طائر الحبارى وغزال الريم بالانقراض؟',
+                        options: ['زراعة الأشجار', 'الصيد الجائر وتدهور بيئتهما الطبيعية', 'إعادة تدوير النفايات', 'حماية المحميات الطبيعية'],
+                        correct: 1,
+                        explain: 'الصيد الجائر وتدهور البيئة الطبيعية (مثل الرعي الجائر) يهدد هذه الحيوانات بالانقراض!'
+                    },
+                    {
+                        question: 'متى يصبح المخلوق الحي مهدداً بالانقراض؟',
+                        options: ['إذا تبقى عدد قليل جداً من أفراده', 'إذا كان يتكاثر بأعداد كبيرة', 'إذا هاجر في فصل الشتاء', 'إذا كان يأكل الأعشاب فقط'],
+                        correct: 0,
+                        explain: 'المخلوق المهدد بالانقراض هو الذي بقي من نوعه عدد قليل جداً من الأفراد!'
+                    },
+                    {
+                        question: 'ماذا يُسمى المخلوق الحي الذي لم يبقَ من نوعه أي فرد على قيد الحياة؟',
+                        options: ['مُنتج', 'قارت', 'منقرض', 'مُحلل'],
+                        correct: 2,
+                        explain: 'عندما يموت آخر فرد من نوع المخلوق الحي ولا يبقى منه شيء يُسمى منقرضاً!'
+                    }
+                ]
+            },
+            {
+                id: 'sudden_earth_changes',
+                unit: 'الوحدة الثالثة: الأرض ومواردها',
+                title: 'تغيرات الأرض الفجائية',
+                emoji: '🌋',
+                gradient: 'from-red-600 via-orange-600 to-amber-500',
+                desc: 'نستكشف كيف يتغير سطح الأرض بسرعة خلال لحظات بفعل الزلازل والبراكين، ونتعرف على القشرة الأرضية والصهارة واللابة، مع مثال وطني من المملكة.',
+                summary: [
+                    { title: 'القشرة الأرضية', icon: '🌍', text: 'الطبقة الخارجية الصلبة من الأرض، وتتكون من صفائح صخرية ضخمة تتحرك ببطء وينزلق بعضها فوق بعض.' },
+                    { title: 'الزلزال', icon: '⚡', text: 'اهتزاز مفاجئ لقشرة الأرض يحدث عندما يضغط بعض الصفائح الصخرية على بعض فتتكسر أطراف الصخور وتتشقق القشرة.' },
+                    { title: 'مثال وطني: حرة الشاقة', icon: '🇸🇦', text: 'في عام 1430هـ ضرب زلزال متوسط مركز العيص (حرة الشاقة) غرب المدينة المنورة فاهتزت الأرض ونتجت عنه تشققات واضحة.' },
+                    { title: 'البركان', icon: '🌋', text: 'فتحة في القشرة الأرضية تندفع منها الصهارة (الصخور المنصهرة تحت القشرة) إلى سطح الأرض.' },
+                    { title: 'الصهارة واللابة', icon: '🔥', text: 'الصهارة صخور منصهرة توجد تحت القشرة الأرضية، وإذا تدفقت إلى سطح الأرض عبر البركان تُسمى اللابة.' },
+                    { title: 'تغير سريع للأرض', icon: '⛰️', text: 'تغير الزلازل والبراكين معالم سطح الأرض بسرعة كبيرة؛ فترمي البراكين اللابة والرماد والصخور فتكوّن تضاريس وجبالاً جديدة.' }
+                ],
+                earthProcesses: [
+                    {
+                        id: 'earthquake_steps',
+                        name: 'كيف يحدث الزلزال؟',
+                        badge: 'تغير مفاجئ وسريع',
+                        emoji: '⚡',
+                        steps: [
+                            { step: '1', role: 'البنية', title: 'الصفائح الصخرية', desc: 'تتكون القشرة الأرضية من صفائح صخرية ضخمة تبدو لنا ثابتة لكنها تتحرك.', icon: '🧩' },
+                            { step: '2', role: 'الحركة', title: 'الضغط والانزلاق', desc: 'تتحرك الصفائح وينزلق بعضها فوق بعض ويضغط بعضها على بعض بقوة.', icon: '↔️' },
+                            { step: '3', role: 'النتيجة', title: 'تكسر الصخور', desc: 'تتكسر أطراف الصخور فجأة كما تتكسر العصا الرقيقة عند ثنيها.', icon: '🪨' },
+                            { step: '4', role: 'الأثر', title: 'اهتزاز وتشققات', desc: 'يهتز سطح الأرض فجأة وتحدث تشققات تغير معالم القشرة الأرضية.', icon: '⚡' }
+                        ]
+                    },
+                    {
+                        id: 'volcano_steps',
+                        name: 'كيف يثور البركان؟',
+                        badge: 'اندفاع الصهارة',
+                        emoji: '🌋',
+                        steps: [
+                            { step: '1', role: 'باطن الأرض', title: 'تجمع الصهارة', desc: 'تتجمع الصخور المنصهرة شديدة الحرارة (الصهارة) تحت القشرة الأرضية.', icon: '🔥' },
+                            { step: '2', role: 'الاندفاع', title: 'شقوق القشرة', desc: 'تندفع الصهارة بقوة نحو الأعلى عبر فتحة في القشرة الأرضية.', icon: '⬆️' },
+                            { step: '3', role: 'الثوران', title: 'خروج اللابة والرماد', desc: 'تتدفق اللابة والرماد والصخور من فوهة البركان إلى السطح.', icon: '🌋' },
+                            { step: '4', role: 'تغير المعالم', title: 'تضاريس جديدة', desc: 'تبرد اللابة وتتصلب فتكوّن صخوراً وجبالاً بركانية تغير شكل الأرض.', icon: '⛰️' }
+                        ]
+                    }
+                ],
+                vocab: [
+                    { term: 'القشرة الأرضية', def: 'الطبقة الخارجية الصلبة من الأرض وتتكون من صفائح صخرية ضخمة.' },
+                    { term: 'الزلزال', def: 'اهتزاز مفاجئ لقشرة الأرض ينتج عن حركة وتكسر الصخور فيها.' },
+                    { term: 'البركان', def: 'فتحة في القشرة الأرضية تندفع منها الصهارة والرماد والصخور.' },
+                    { term: 'الصهارة', def: 'صخور منصهرة توجد تحت القشرة الأرضية في باطن الأرض.' },
+                    { term: 'اللابة', def: 'الصهارة عندما تخرج وتتدفق فوق سطح الأرض من البركان.' },
+                    { term: 'الصفائح الصخرية', def: 'أجزاء ضخمة من القشرة الأرضية يؤدي انزلاقها وضغطها إلى حدوث الزلازل.' }
+                ],
+                quiz: [
+                    {
+                        question: 'ما الطبقة الخارجية من الأرض التي تحدث فيها الزلازل؟',
+                        options: ['القشرة الأرضية', 'اللب الداخلي', 'السحب العالية', 'الغلاف الجوي'],
+                        correct: 0,
+                        explain: 'القشرة الأرضية هي الطبقة الخارجية المكونة من صفائح صخرية تتحرك فتسبب الزلازل!'
+                    },
+                    {
+                        question: 'ماذا ينتج عندما تتحرك صخور القشرة الأرضية وتتكسر فجأة؟',
+                        options: ['الفيضان', 'الزلزال', 'التلقيح', 'الجفاف'],
+                        correct: 1,
+                        explain: 'حركة الصفائح وتكسر أطراف الصخور يسببان اهتزازاً يُعرف بالزلزال!'
+                    },
+                    {
+                        question: 'ما المقصود بالبركان؟',
+                        options: ['نبات يخزن الماء في الصحراء', 'فتحة في القشرة الأرضية تندفع منها الصهارة', 'مجموعة سلاسل غذائية', 'أداة لرؤية الخلايا'],
+                        correct: 1,
+                        explain: 'البركان فتحة في القشرة الأرضية تخرج منها الصهارة والرماد والصخور!'
+                    },
+                    {
+                        question: 'ماذا تُسمى الصخور المنصهرة الموجودة تحت القشرة الأرضية؟',
+                        options: ['الدبال', 'الصهارة', 'الرسوبيات', 'الأحافير'],
+                        correct: 1,
+                        explain: 'تُسمى الصخور المنصهرة تحت القشرة الأرضية بالصهارة!'
+                    },
+                    {
+                        question: 'ماذا تُسمى الصهارة عندما تتدفق إلى سطح الأرض؟',
+                        options: ['اللابة', 'الجليد', 'الكثبان الرملية', 'البذور'],
+                        correct: 0,
+                        explain: 'عندما تندفع الصهارة وتتدفق على سطح الأرض تُسمى اللابة!'
+                    },
+                    {
+                        question: 'كيف تغير الزلازل والبراكين معالم سطح الأرض؟',
+                        options: ['لا تغيرها أبداً', 'تغيرها بسرعة كبيرة', 'تغيرها فقط في فصل الشتاء', 'تغيرها ببطء خلال ملايين السنين فقط'],
+                        correct: 1,
+                        explain: 'تُعد الزلازل والبراكين من تغيرات الأرض الفجائية التي تغير معالم السطح بسرعة!'
+                    },
+                    {
+                        question: 'أين ضرب زلزال متوسط عام 1430هـ وسبب تشققات في القشرة الأرضية في المملكة؟',
+                        options: ['حرة الشاقة (مركز العيص)', 'وسط البحر الأحمر فقط', 'القارة القطبية', 'أعلى الغلاف الجوي'],
+                        correct: 0,
+                        explain: 'ضرب الزلزال مركز العيص (حرة الشاقة) غرب المدينة المنورة ونتجت عنه تشققات واضحة!'
+                    }
+                ]
+            },
+            {
+                id: 'weathering_erosion',
+                unit: 'الوحدة الثالثة: الأرض ومواردها',
+                title: 'التجوية والتعرية',
+                emoji: '🏜️',
+                gradient: 'from-amber-600 via-yellow-600 to-stone-600',
+                desc: 'نتعرف كيف تتفتت الصخور ببطء عبر عملية التجوية، وكيف تنتقل بالرياح والمياه عبر التعرية، ثم تستقر في أماكن جديدة بعملية الترسيب لتشكل الكثبان الرملية.',
+                summary: [
+                    { title: 'ما التجوية؟', icon: '🪨', text: 'عملية تفتت الصخور الكبيرة إلى أجزاء وحبيبات أصغر ببطء شديد قد يستغرق ملايين السنين.' },
+                    { title: 'أسباب التجوية', icon: '💨', text: 'تحدث بفعل المياه الجارية والرياح والأمطار، وتجمد الماء داخل شقوق الصخور (فيتوسع ويكسرها)، ونمو جذور النباتات داخل الشقوق.' },
+                    { title: 'ما التعرية؟', icon: '🌊', text: 'عملية نقل الفتات الصخري الناتج عن التجوية من مكان إلى آخر بواسطة المياه الجارية والسيول والأمواج والرياح.' },
+                    { title: 'ما الترسيب؟', icon: '⏳', text: 'عملية تجمع وترسب الفتات الصخري المنقول في أماكن مختلفة عندما تضعف سرعة الماء أو الرياح.' },
+                    { title: 'الكثبان الرملية', icon: '🏜️', text: 'تلال من الرمال تتشكل عندما تنقل الرياح حبيبات الرمل (تعرية) ثم ترسبها فوق بعضها في مناطق صحراوية واسعة.' },
+                    { title: 'عمل متكامل وبطيء', icon: '🔄', text: 'تعمل التجوية والتعرية والترسيب معاً وببطء لتغيير شكل سطح الأرض وتكوين حبيبات التربة.' }
+                ],
+                earthProcesses: [
+                    {
+                        id: 'slow_earth_cycle',
+                        name: 'التجوية ⬅️ التعرية ⬅️ الترسيب',
+                        badge: 'تغيرات الأرض البطيئة',
+                        emoji: '🔄',
+                        steps: [
+                            { step: '1', role: 'تفتيت', title: 'التجوية', desc: 'تفتت الصخور الكبيرة إلى أجزاء صغيرة بفعل المياه والرياح والجذور وتجمد الماء.', icon: '🪨' },
+                            { step: '2', role: 'نقل', title: 'التعرية', desc: 'نقل الفتات الصخري الناتج من مكان إلى آخر بفعل الأنهار والسيول والرياح.', icon: '💨' },
+                            { step: '3', role: 'تجمع', title: 'الترسيب', desc: 'تجمع الفتات الصخري واستقراره في أماكن مختلفة عندما تبطئ الرياح أو المياه.', icon: '⏳' }
+                        ]
+                    },
+                    {
+                        id: 'sand_dune_steps',
+                        name: 'تشكل الكثبان الرملية',
+                        badge: 'عمل الرياح في الصحراء',
+                        emoji: '🏜️',
+                        steps: [
+                            { step: '1', role: 'المصدر', title: 'فتات صخري ورمال', desc: 'تفتت الصخور ببطء عبر التجوية إلى حبيبات رملية دقيقة.', icon: '🧱' },
+                            { step: '2', role: 'الحركة', title: 'نقل الرياح للرمال', desc: 'تهب الرياح القوية فتحمل معها حبيبات الرمل عبر الصحراء.', icon: '🌬️' },
+                            { step: '3', role: 'النتيجة', title: 'تراكم الكثبان', desc: 'تترسب الرمال عند هدوء الرياح مكونة كثباناً رملية جميلة.', icon: '🏜️' }
+                        ]
+                    }
+                ],
+                vocab: [
+                    { term: 'التجوية', def: 'عملية تفتت الصخور الكبيرة إلى أجزاء وحبيبات أصغر.' },
+                    { term: 'التعرية', def: 'عملية نقل الفتات الصخري الناتج عن التجوية من مكان إلى آخر.' },
+                    { term: 'الترسيب', def: 'عملية تجمع الفتات الصخري واستقراره في أماكن مختلفة.' },
+                    { term: 'الفتات الصخري', def: 'أجزاء وحبيبات صغيرة نتجت من تفتت الصخور الكبيرة وتساعد في تكوين التربة.' },
+                    { term: 'الكثبان الرملية', def: 'تجمعات من الرمال تنقلها الرياح وترسبها في مناطق صحراوية.' },
+                    { term: 'تجمد الماء', def: 'يتمدد الماء عند تجمده في شقوق الصخور فيوسع الشقوق ويكسر الصخر.' }
+                ],
+                quiz: [
+                    {
+                        question: 'ماذا تُسمى عملية تفتت الصخور الكبيرة إلى أجزاء أصغر؟',
+                        options: ['الترسيب', 'التجوية', 'البركان', 'الإنبات'],
+                        correct: 1,
+                        explain: 'التجوية هي عملية تفتت الصخور الكبيرة إلى أجزاء وحبيبات أصغر ببطء!'
+                    },
+                    {
+                        question: 'ماذا تُسمى عملية نقل الفتات الصخري بالمياه الجارية والرياح؟',
+                        options: ['التعرية', 'الزلزال', 'التلقيح', 'البناء الضوئي'],
+                        correct: 0,
+                        explain: 'التعرية هي نقل الفتات الصخري الناتج عن التجوية إلى أماكن أخرى!'
+                    },
+                    {
+                        question: 'أي العوامل التالية ليس من عوامل التجوية؟',
+                        options: ['المياه', 'الرياح', 'الضوء', 'جذور النباتات'],
+                        correct: 2,
+                        explain: 'الضوء ليس من عوامل التجوية، بينما تفتت المياه والرياح والنباتات الصخور!'
+                    },
+                    {
+                        question: 'لماذا تتسع الشقوق في الصخور أحياناً في الأجواء شديدة البرودة؟',
+                        options: ['لأن الماء يتجمد داخل الشقوق ويتمدد فيكسرها', 'لأن الصخور تصبح دافئة', 'بسبب سقوط الأوراق', 'بسبب ضوء القمر'],
+                        correct: 0,
+                        explain: 'عندما يتجمد الماء داخل شقوق الصخور فإنه يتمدد ويضغط على الصخر فيكسره!'
+                    },
+                    {
+                        question: 'ماذا يحدث للفتات الصخري المنقول عند حدوث عملية الترسيب؟',
+                        options: ['يتحول إلى نار', 'يتجمع ويستقر في أماكن مختلفة', 'يختفي في الفضاء', 'يصبح حيواناً'],
+                        correct: 1,
+                        explain: 'في عملية الترسيب يتجمع الفتات الصخري المنقول في أماكن جديدة!'
+                    },
+                    {
+                        question: 'كيف تتشكل الكثبان الرملية في الصحراء؟',
+                        options: ['بفعل نقل الرياح للرمال ثم ترسيبها', 'بفعل الزلازل فقط', 'بسبب الأمواج البحرية داخل الغابة', 'من تجمد الثلج فقط'],
+                        correct: 0,
+                        explain: 'تحمل الرياح حبيبات الرمل (تعرية) وترسبها في مكان آخر لتشكيل الكثبان الرملية!'
+                    }
+                ]
+            },
+            {
+                id: 'soil_lesson',
+                unit: 'الوحدة الثالثة: الأرض ومواردها',
+                title: 'التربة',
+                emoji: '🪨',
+                gradient: 'from-amber-700 via-orange-700 to-stone-700',
+                desc: 'نكتشف مم تتكون التربة وأهميتها للمخلوقات الحية، معنى الدبال، اختلاف ألوان التربة وأنواعها (طينية، رملية، طفلية)، وطبقات التربة الثلاث.',
+                summary: [
+                    { title: 'مم تتكون التربة؟', icon: '🔍', text: 'مخلوط من المعادن وفتات الصخور الناتج عن التجوية، والدبال والماء والهواء ومخلوقات حية صغيرة كالنمل وديدان الأرض.' },
+                    { title: 'ما الدبال؟', icon: '🍂', text: 'خليط من بقايا مخلوقات حية أو أجسامها بعد موتها وتحللها، والتربة الغنية بالدبال هي الأفضل لنمو النباتات.' },
+                    { title: 'ألوان التربة', icon: '🎨', text: 'تكون بنية غامقة أو سوداء إذا كانت غنية بالدبال، وحمراء إذا كانت غنية بالحديد، وبيضاء إذا كان أصلها صخوراً جيرية.' },
+                    { title: 'نسيج التربة واحتفاظها بالماء', icon: '💧', text: 'تحتفظ التربة الطينية بالكثير من الماء، بينما تحتفظ التربة الرملية بالقليل فقط، والطفلية مزيج متوازن من الأنواع الثلاثة.' },
+                    { title: 'طبقات التربة الثلاث', icon: '📊', text: 'الطبقة السطحية (تحتوي على الدبال)، والطبقة تحت السطحية، والطبقة الصخرية الصلبة في الأسفل.' },
+                    { title: 'حماية التربة', icon: '🌱', text: 'التربة مورد طبيعي مهم جداً لحياة النباتات والحيوانات، ونحافظ عليها بمنع تعريتها وزراعة الأشجار.' }
+                ],
+                earthProcesses: [
+                    {
+                        id: 'soil_layers',
+                        name: 'طبقات التربة الثلاث',
+                        badge: 'من الأعلى إلى الأسفل',
+                        emoji: '📊',
+                        steps: [
+                            { step: '1', role: 'الطبقة العليا', title: 'الطبقة السطحية', desc: 'تحتوي على بقايا المخلوقات الحية المتحللة (الدبال) وتنمو فيها جذور النباتات.', icon: '🌱' },
+                            { step: '2', role: 'الطبقة الوسطى', title: 'تحت السطحية', desc: 'أقل دبالاً من السطحية وتحتوي على حبيبات صخرية ومعادن أكثر.', icon: '🟫' },
+                            { step: '3', role: 'الطبقة السفلى', title: 'الطبقة الصخرية', desc: 'طبقة صلبة من الصخور المتماسكة تقع تحت طبقتي التربة السابقتين.', icon: '🪨' }
+                        ]
+                    },
+                    {
+                        id: 'soil_types',
+                        name: 'أنواع التربة والماء',
+                        badge: 'الفرق في النسيج',
+                        emoji: '💧',
+                        steps: [
+                            { step: '1', role: 'حبيبات دقيقة', title: 'التربة الطينية', desc: 'حبيباتها صغيرة جداً ومتماسكة وتحتفظ بالكثير من الماء.', icon: '🏺' },
+                            { step: '2', role: 'حبيبات كبيرة', title: 'التربة الرملية', desc: 'حبيباتها كبيرة ومتباعدة وتحتفظ بالقليل فقط من الماء.', icon: '🏖️' },
+                            { step: '3', role: 'مزيج متوازن', title: 'التربة الطفلية', desc: 'خليط متوازن من الحبيبات (الطين والرمل والغرين) ومناسبة جداً للزراعة.', icon: '🌾' }
+                        ]
+                    }
+                ],
+                vocab: [
+                    { term: 'التربة', def: 'مخلوط من المعادن وفتات الصخور والدبال والماء والهواء، وهي مورد طبيعي مهم.' },
+                    { term: 'الدبال', def: 'خليط من بقايا مخلوقات حية متحللة يجعل التربة خصبة وممتازة لنمو النباتات.' },
+                    { term: 'نسيج التربة', def: 'حجم الحبيبات أو الفتات الذي تتكون منه التربة ويؤثر في احتفاظها بالماء.' },
+                    { term: 'التربة الطينية', def: 'تربة حبيباتها دقيقة وتحتفظ بالكثير من الماء.' },
+                    { term: 'التربة الرملية', def: 'تربة حبيباتها كبيرة وتحتفظ بالقليل من الماء.' },
+                    { term: 'التربة الطفلية', def: 'تربة تتكون من مزيج من حبيبات أنواع التربة الثلاثة.' }
+                ],
+                quiz: [
+                    {
+                        question: 'ما هي الطبقة من التربة التي تحتوي على بقايا المخلوقات الحية المتحللة (الدبال)؟',
+                        options: ['الطبقة السطحية', 'الطبقة الصخرية', 'الصهارة', 'القشرة البحرية فقط'],
+                        correct: 0,
+                        explain: 'الطبقة السطحية هي الطبقة الغنية بالدبال الذي يغذي النباتات!'
+                    },
+                    {
+                        question: 'ما المقصود بالدبال؟',
+                        options: ['صخور منصهرة', 'خليط من بقايا مخلوقات حية بعد موتها وتحللها', 'مياه الأمطار الغزيرة', 'قطع بلاستيكية'],
+                        correct: 1,
+                        explain: 'الدبال هو بقايا مخلوقات حية متحللة تضيف خصوبة للتربة!'
+                    },
+                    {
+                        question: 'ما لون التربة الغنية بالدبال والمناسبة لنمو النباتات؟',
+                        options: ['بني غامق أو أسود', 'أبيض ساطع', 'أزرق سماوي', 'برتقالي لامع'],
+                        correct: 0,
+                        explain: 'التربة الغنية بالدبال يميل لونها إلى البني الغامق أو الأسود!'
+                    },
+                    {
+                        question: 'أي نوع من التربة يحتفظ بالكثير من الماء؟',
+                        options: ['التربة الطينية', 'التربة الرملية', 'الصخور الصلبة', 'الكثبان الرملية'],
+                        correct: 0,
+                        explain: 'التربة الطينية دقيقة الحبيبات ولذلك تحتفظ بالكثير من الماء!'
+                    },
+                    {
+                        question: 'ماذا يعني "نسيج التربة"؟',
+                        options: ['رائحة التربة فقط', 'حجم الفتات والحبيبات التي تتكون منها التربة', 'درجة حرارة الهواء', 'طول ساق النبات'],
+                        correct: 1,
+                        explain: 'نسيج التربة يعبر عن حجم الحبيبات فيها ويحدد كمية الماء التي تحتفظ بها!'
+                    },
+                    {
+                        question: 'مم تتكون التربة الطفلية؟',
+                        options: ['من الزجاج المكسور', 'من مزيج من حبيبات أنواع التربة الثلاثة', 'من الرمل الجاف فقط', 'من الحديد فقط'],
+                        correct: 1,
+                        explain: 'التربة الطفلية مزيج متوازن من حبيبات أنواع التربة الثلاثة!'
+                    }
+                ]
+            },
+            {
+                id: 'fossils_fuels',
+                unit: 'الوحدة الثالثة: الأرض ومواردها',
+                title: 'الأحافير والوقود الأحفوري',
+                emoji: '🦕',
+                gradient: 'from-stone-600 via-slate-700 to-amber-700',
+                desc: 'نكتشف كيف تتكون الأحافير وما تخبرنا به عن الماضي البعيد، وأنواع الوقود الأحفوري الثلاثة، والفرق بين الموارد المتجددة وغير المتجددة والطاقة النظيفة.',
+                summary: [
+                    { title: 'ما الأحفورة؟', icon: '🦴', text: 'آثار أو بقايا مخلوقات حية عاشت في الماضي البعيد؛ مثل العظام والأصداف وأوراق النبات وآثار الأقدام.' },
+                    { title: 'كيف تتكون الأحافير؟', icon: '🪨', text: 'عندما يموت المخلوق الحي يُدفن في الرسوبيات، وعندما تتحول الرسوبيات إلى صخر رسوبي يتحول إلى أحفورة.' },
+                    { title: 'دلالات الأحافير', icon: '🔎', text: 'وجود أحفورة كائن بحري في الصحراء يدل على أنها كانت بحراً قديماً، ووجود جذع شجرة يدل على مناخ ممطر في السابق.' },
+                    { title: 'الوقود الأحفوري', icon: '⛽', text: 'الوقود مادة تُحرق للحصول على الطاقة (للتدفئة والسيارات والكهرباء). أنواع الوقود الأحفوري ثلاثة: الفحم الحجري، والنفط، والغاز الطبيعي.' },
+                    { title: 'الموارد المتجددة', icon: '☀️', text: 'موارد يمكن تعويضها أو استعمالها مرة أخرى بسهولة؛ مثل النباتات والحيوانات والماء والهواء والشمس والرياح.' },
+                    { title: 'الوقود الحيوي والترشيد', icon: '♻️', text: 'الوقود الحيوي طاقة ناتجة عن بقايا النباتات الميتة وفضلات الحيوانات، ومن المهم المحافظة على موارد الطاقة وعدم الإسراف فيها.' }
+                ],
+                earthProcesses: [
+                    {
+                        id: 'fossil_formation',
+                        name: 'كيف تتكون الأحفورة؟',
+                        badge: 'رحلة عبر الزمن',
+                        emoji: '🦴',
+                        steps: [
+                            { step: '1', role: 'الماضي البعيد', title: 'موت المخلوق الحي', desc: 'يموت مخلوق حي كالصدفة أو السمكة أو الورقة في بيئته.', icon: '🐚' },
+                            { step: '2', role: 'التغطية', title: 'الدفن في الرسوبيات', desc: 'تتراكم طبقات الطين والرمل (الرسوبيات) فوقه وتحميه من التلاشي.', icon: '🏖️' },
+                            { step: '3', role: 'التصلب', title: 'صخر رسوبي', desc: 'مع مرور ملايين السنين تضغط الطبقات وتتحول الرسوبيات إلى صخر رسوبي.', icon: '🪨' },
+                            { step: '4', role: 'الاكتشاف', title: 'ظهور الأحفورة', desc: 'تنحسر المياه أو تتعرى الصخور فيكتشف العلماء الأحفورة.', icon: '🔎' }
+                        ]
+                    },
+                    {
+                        id: 'energy_comparison',
+                        name: 'موارد الطاقة',
+                        badge: 'متجددة وغير متجددة',
+                        emoji: '⚡',
+                        steps: [
+                            { step: '1', role: 'غير متجدد', title: 'الوقود الأحفوري', desc: 'الفحم الحجري، النفط، والغاز الطبيعي؛ استغرق تكونها ملايين السنين.', icon: '⛽' },
+                            { step: '2', role: 'متجدد ودائم', title: 'طاقة الطبيعة', desc: 'الشمس والرياح والمياه والنباتات والحيوانات التي تتجدد بسهولة.', icon: '☀️' },
+                            { step: '3', role: 'مصدر بديل', title: 'الوقود الحيوي', desc: 'إنتاج الحرارة والكهرباء من حرق النباتات الميتة وفضلات الحيوانات.', icon: '🌿' }
+                        ]
+                    }
+                ],
+                vocab: [
+                    { term: 'الأحفورة', def: 'آثار أو بقايا مخلوقات حية عاشت في الماضي البعيد.' },
+                    { term: 'الصخر الرسوبي', def: 'صخر يتكون عندما تتراكم الرسوبيات وتتصلب بمرور الزمن وتحفظ فيه الأحافير.' },
+                    { term: 'الوقود', def: 'مادة يتم حرقها للحصول على الطاقة للتدفئة والسيارات وتوليد الكهرباء.' },
+                    { term: 'الوقود الأحفوري', def: 'وقود يتكون من بقايا مخلوقات قديمة ويشمل: الفحم الحجري والنفط والغاز الطبيعي.' },
+                    { term: 'المورد المتجدد', def: 'مورد طبيعي يمكن تعويضه أو استعماله مرة أخرى بسهولة كالماء والشمس والنباتات.' },
+                    { term: 'الوقود الحيوي', def: 'طاقة تُنتج من حرق النباتات الميتة وفضلات الحيوانات.' },
+                    { term: 'الفحم الحجري', def: 'وقود أحفوري تكوّن من بقايا نباتات المستنقعات التي دُفنت قبل ملايين السنين.' }
+                ],
+                quiz: [
+                    {
+                        question: 'ما المقصود بالأحفورة؟',
+                        options: ['مادة سائلة تُستخرج لتبريد السيارات', 'آثار أو بقايا مخلوقات حية عاشت في الماضي البعيد', 'نوع من التربة الرملية', 'نبات يعيش في الحديقة الآن'],
+                        correct: 1,
+                        explain: 'الأحافير هي بقايا أو آثار مخلوقات حية عاشت في الماضي البعيد!'
+                    },
+                    {
+                        question: 'في أي نوع من الصخور تتكون الأحافير عادةً؟',
+                        options: ['الصخر الرسوبي', 'الزجاج المنصهر', 'المعادن المصنعة', 'البلاستيك'],
+                        correct: 0,
+                        explain: 'تُدفن المخلوقات في الرسوبيات وعندما تتحول إلى صخر رسوبي تتكون الأحفورة!'
+                    },
+                    {
+                        question: 'على ماذا يدل وجود أحفورة لكائن بحري في منطقة صحراوية؟',
+                        options: ['أن هذه المنطقة كانت بحراً في السابق', 'أن الأسماك تمشي في الصحراء الآن', 'أن المطر لم ينزل أبداً على الأرض', 'أن الصحراء لا توجد فيها صخور'],
+                        correct: 0,
+                        explain: 'وجود أحافير بحرية في الصحراء دليل على أن المنطقة كانت مغطاة بالبحر قديماً!'
+                    },
+                    {
+                        question: 'ما هي الأنواع الثلاثة للوقود الأحفوري؟',
+                        options: ['الشمس والرياح والماء', 'الفحم الحجري والنفط والغاز الطبيعي', 'الخشب والرمل والطين', 'الزجاج والحديد والبلاستيك'],
+                        correct: 1,
+                        explain: 'الوقود الأحفوري ثلاثة أنواع رئيسية هي: الفحم الحجري، النفط، والغاز الطبيعي!'
+                    },
+                    {
+                        question: 'أي مما يلي يُعد مورداً متجدداً يمكن تعويضه بسهولة؟',
+                        options: ['النفط', 'الفحم الحجري', 'الشمس والرياح والماء', 'الغاز الطبيعي'],
+                        correct: 2,
+                        explain: 'الشمس والرياح والمياه والنباتات موارد متجددة ودائمة يمكن تعويضها بسهولة!'
+                    },
+                    {
+                        question: 'كيف تكوّن الفحم الحجري قبل ملايين السنين؟',
+                        options: ['من نباتات المستنقعات الميتة والمدفونة', 'من تجمد مياه البحر فقط', 'من رمال الشاطئ فقط', 'من الدخان المتصاعد'],
+                        correct: 0,
+                        explain: 'تكوّن الفحم الحجري من طبقات نباتات المستنقعات التي ماتت ودُفنت قبل ملايين السنين!'
+                    },
+                    {
+                        question: 'ما هو الوقود الحيوي؟',
+                        options: ['حرق البلاستيك فقط', 'طاقة ناتجة عن بقايا النباتات الميتة وفضلات الحيوانات', 'أحجار البراكين المبردة', 'الذهب والفضة'],
+                        correct: 1,
+                        explain: 'ينتج الوقود الحيوي الحرارة والبخار والكهرباء من النباتات الميتة وفضلات الحيوانات!'
+                    }
+                ]
             }
         ];
 
-        const gameClassificationItems = [
-            { name: 'القطة الأليفة', emoji: '🐱', isLiving: true },
-            { name: 'الكتاب المدرسي', emoji: '📚', isLiving: false },
-            { name: 'شجرة الزيتون', emoji: '🌳', isLiving: true },
-            { name: 'السيارة السريعة', emoji: '🚗', isLiving: false },
-            { name: 'عصفور المغرد', emoji: '🐦', isLiving: true },
-            { name: 'الصخرة الصلبة', emoji: '🪨', isLiving: false },
-        ];
-
-        let currentGameIndex = 0;
-        let gameScore = 0;
-        let heroesLeaderboard = JSON.parse(localStorage.getItem('academy_heroes_data')) || [];
         let currentStudentName = '';
         let studentStars = 0;
         let activeLessonIdx = 0;
         let activeQuizQIdx = 0;
+        let quizAnswers = {};
+        let isQuizCompleted = false;
+        let autoCertTimer = null;
         let selectedAnimalLifeCycleIdx = 0;
+        let selectedFoodChainIdx = 0;
+        let selectedEarthProcessIdx = 0;
+
+        function clearAutoCertTimer() {
+            if (autoCertTimer) {
+                clearTimeout(autoCertTimer);
+                autoCertTimer = null;
+            }
+        }
+
+        function getLessonQuizStats() {
+            const lesson = scienceLessons[activeLessonIdx];
+            const total = lesson.quiz.length;
+            let answered = 0;
+            let correct = 0;
+            for (let i = 0; i < total; i++) {
+                if (quizAnswers[i]) {
+                    answered++;
+                    if (quizAnswers[i].isCorrect) correct++;
+                }
+            }
+            return { total, answered, correct, stars: correct * 10, allAnswered: answered === total };
+        }
 
         window.toggleSidebar = function() {
             const drawer = document.getElementById('sidebarDrawer');
@@ -912,14 +1540,12 @@
         };
 
         window.switchTab = function(tab) {
+            clearAutoCertTimer();
             document.getElementById('viewLesson').classList.add('hidden');
-            if (document.getElementById('viewGames')) document.getElementById('viewGames').classList.add('hidden');
             document.getElementById('viewQuiz').classList.add('hidden');
-            document.getElementById('viewHeroes').classList.add('hidden');
 
             document.getElementById('tabBtnLessons').className = 'py-2 rounded-xl text-slate-500 hover:text-slate-800';
             document.getElementById('tabBtnQuiz').className = 'py-2 rounded-xl text-slate-500 hover:text-slate-800';
-            document.getElementById('tabBtnHeroes').className = 'py-2 rounded-xl text-slate-500 hover:text-slate-800';
 
             if (tab === 'lessons') {
                 document.getElementById('viewLesson').classList.remove('hidden');
@@ -928,10 +1554,6 @@
                 document.getElementById('viewQuiz').classList.remove('hidden');
                 document.getElementById('tabBtnQuiz').className = 'py-2 rounded-xl bg-white shadow-sm text-brand-purple font-bold';
                 checkStudentNameState();
-            } else if (tab === 'heroes') {
-                document.getElementById('viewHeroes').classList.remove('hidden');
-                document.getElementById('tabBtnHeroes').className = 'py-2 rounded-xl bg-white shadow-sm text-brand-purple font-bold';
-                renderLeaderboard();
             }
         };
 
@@ -943,7 +1565,6 @@
                 const btn = document.createElement('button');
                 btn.className = `lesson-btn w-full text-right p-3.5 rounded-2xl border-2 border-slate-100 bg-white hover:border-brand-purple/50 transition-all flex items-center justify-between gap-3 group ${idx === 0 ? 'active' : ''}`;
                 btn.onclick = () => {
-                    activeLessonIdx = idx;
                     loadLessonView(idx);
                     window.switchTab('lessons');
                     if (window.innerWidth < 1024) window.toggleSidebar();
@@ -966,9 +1587,15 @@
         }
 
         function loadLessonView(idx) {
+            clearAutoCertTimer();
             const lesson = scienceLessons[idx];
             activeLessonIdx = idx;
             activeQuizQIdx = 0;
+            quizAnswers = {};
+            isQuizCompleted = false;
+            selectedAnimalLifeCycleIdx = 0;
+            selectedFoodChainIdx = 0;
+            selectedEarthProcessIdx = 0;
 
             const btns = document.querySelectorAll('.lesson-btn');
             btns.forEach((b, i) => i === idx ? b.classList.add('active') : b.classList.remove('active'));
@@ -1002,6 +1629,26 @@
                 renderLifeCycleSection(lesson.lifeCycles);
             } else {
                 lifeCycleSec.classList.add('hidden');
+            }
+
+            const foodChainSec = document.getElementById('interactiveFoodChainsSection');
+            if (foodChainSec) {
+                if (lesson.foodChains && lesson.foodChains.length > 0) {
+                    foodChainSec.classList.remove('hidden');
+                    renderFoodChainSection(lesson.foodChains);
+                } else {
+                    foodChainSec.classList.add('hidden');
+                }
+            }
+
+            const earthSec = document.getElementById('interactiveEarthSection');
+            if (earthSec) {
+                if (lesson.earthProcesses && lesson.earthProcesses.length > 0) {
+                    earthSec.classList.remove('hidden');
+                    renderEarthProcessSection(lesson.earthProcesses);
+                } else {
+                    earthSec.classList.add('hidden');
+                }
             }
 
             const vocabContainer = document.getElementById('vocabularyGrid');
@@ -1098,6 +1745,158 @@
             `;
         }
 
+        function renderFoodChainSection(foodChains) {
+            const tabsContainer = document.getElementById('foodChainTabs');
+            const box = document.getElementById('foodChainDiagramBox');
+            if (!tabsContainer || !box) return;
+
+            tabsContainer.innerHTML = '';
+
+            foodChains.forEach((fc, index) => {
+                const btn = document.createElement('button');
+                btn.className = `px-4 py-2.5 rounded-2xl text-xs font-bold font-cairo whitespace-nowrap transition-all flex items-center gap-2 border-2 ${
+                    index === selectedFoodChainIdx
+                        ? 'bg-orange-500 text-white border-orange-500 shadow-md scale-105'
+                        : 'bg-white text-slate-700 border-slate-200 hover:border-orange-300'
+                }`;
+                btn.onclick = () => {
+                    selectedFoodChainIdx = index;
+                    renderFoodChainSection(foodChains);
+                };
+                btn.innerHTML = `
+                    <span class="text-base">${fc.emoji}</span>
+                    <span>${fc.name}</span>
+                `;
+                tabsContainer.appendChild(btn);
+            });
+
+            const activeFC = foodChains[selectedFoodChainIdx] || foodChains[0];
+
+            let stepsHTML = '';
+            activeFC.steps.forEach((st, i) => {
+                const isLast = i === activeFC.steps.length - 1;
+                stepsHTML += `
+                    <div class="relative flex-1 bg-white rounded-2xl p-4 border-2 border-orange-200/80 shadow-sm flex flex-col items-center text-center space-y-2 hover:border-orange-500 transition-all">
+                        <div class="w-7 h-7 rounded-full bg-orange-500 text-white text-xs font-black flex items-center justify-center absolute -top-3 right-3 shadow-sm font-cairo">
+                            ${st.step}
+                        </div>
+                        <div class="w-12 h-12 rounded-2xl bg-amber-50 text-orange-600 flex items-center justify-center text-2xl shadow-inner mt-1">
+                            ${st.icon}
+                        </div>
+                        <span class="text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded-full font-cairo">${st.role}</span>
+                        <h5 class="font-extrabold text-xs sm:text-sm text-slate-900 font-cairo">${st.title}</h5>
+                        <p class="text-[11px] text-slate-600 leading-relaxed font-tajawal">${st.desc}</p>
+                    </div>
+                `;
+
+                if (!isLast) {
+                    stepsHTML += `
+                        <div class="hidden md:flex items-center justify-center text-orange-500 text-xl animate-pulse px-1">
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </div>
+                        <div class="flex md:hidden items-center justify-center text-orange-500 text-xl animate-pulse py-1">
+                            <i class="fa-solid fa-arrow-down"></i>
+                        </div>
+                    `;
+                }
+            });
+
+            box.innerHTML = `
+                <div class="flex items-center justify-between border-b border-orange-200/60 pb-3 flex-wrap gap-2">
+                    <div class="flex items-center gap-2">
+                        <span class="text-2xl">${activeFC.emoji}</span>
+                        <div>
+                            <h4 class="font-black text-base text-slate-800 font-cairo">${activeFC.name}</h4>
+                            <span class="text-[11px] font-bold text-orange-700 bg-orange-100 px-2.5 py-0.5 rounded-full">${activeFC.env}</span>
+                        </div>
+                    </div>
+                    <span class="text-xs text-emerald-700 font-bold bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">
+                        مسار انتقال الطاقة ➡️
+                    </span>
+                </div>
+
+                <div class="flex flex-col md:flex-row items-stretch justify-between gap-3 pt-2">
+                    ${stepsHTML}
+                </div>
+            `;
+        }
+
+        function renderEarthProcessSection(earthProcesses) {
+            const tabsContainer = document.getElementById('earthProcessTabs');
+            const box = document.getElementById('earthProcessDiagramBox');
+            if (!tabsContainer || !box) return;
+
+            tabsContainer.innerHTML = '';
+
+            earthProcesses.forEach((ep, index) => {
+                const btn = document.createElement('button');
+                btn.className = `px-4 py-2.5 rounded-2xl text-xs font-bold font-cairo whitespace-nowrap transition-all flex items-center gap-2 border-2 ${
+                    index === selectedEarthProcessIdx
+                        ? 'bg-amber-700 text-white border-amber-700 shadow-md scale-105'
+                        : 'bg-white text-slate-700 border-slate-200 hover:border-amber-400'
+                }`;
+                btn.onclick = () => {
+                    selectedEarthProcessIdx = index;
+                    renderEarthProcessSection(earthProcesses);
+                };
+                btn.innerHTML = `
+                    <span class="text-base">${ep.emoji}</span>
+                    <span>${ep.name}</span>
+                `;
+                tabsContainer.appendChild(btn);
+            });
+
+            const activeEP = earthProcesses[selectedEarthProcessIdx] || earthProcesses[0];
+
+            let stepsHTML = '';
+            activeEP.steps.forEach((st, i) => {
+                const isLast = i === activeEP.steps.length - 1;
+                stepsHTML += `
+                    <div class="relative flex-1 bg-white rounded-2xl p-4 border-2 border-amber-200/80 shadow-sm flex flex-col items-center text-center space-y-2 hover:border-amber-600 transition-all">
+                        <div class="w-7 h-7 rounded-full bg-amber-700 text-white text-xs font-black flex items-center justify-center absolute -top-3 right-3 shadow-sm font-cairo">
+                            ${st.step}
+                        </div>
+                        <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center text-2xl shadow-inner mt-1">
+                            ${st.icon}
+                        </div>
+                        <span class="text-[10px] font-bold bg-stone-100 text-stone-700 border border-stone-200 px-2 py-0.5 rounded-full font-cairo">${st.role}</span>
+                        <h5 class="font-extrabold text-xs sm:text-sm text-slate-900 font-cairo">${st.title}</h5>
+                        <p class="text-[11px] text-slate-600 leading-relaxed font-tajawal">${st.desc}</p>
+                    </div>
+                `;
+
+                if (!isLast) {
+                    stepsHTML += `
+                        <div class="hidden md:flex items-center justify-center text-amber-700 text-xl animate-pulse px-1">
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </div>
+                        <div class="flex md:hidden items-center justify-center text-amber-700 text-xl animate-pulse py-1">
+                            <i class="fa-solid fa-arrow-down"></i>
+                        </div>
+                    `;
+                }
+            });
+
+            box.innerHTML = `
+                <div class="flex items-center justify-between border-b border-amber-200/70 pb-3 flex-wrap gap-2">
+                    <div class="flex items-center gap-2">
+                        <span class="text-2xl">${activeEP.emoji}</span>
+                        <div>
+                            <h4 class="font-black text-base text-slate-800 font-cairo">${activeEP.name}</h4>
+                            <span class="text-[11px] font-bold text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-full">${activeEP.badge}</span>
+                        </div>
+                    </div>
+                    <span class="text-xs text-stone-700 font-bold bg-stone-100 border border-stone-200 px-3 py-1 rounded-full">
+                        عدد الخطوات: ${activeEP.steps.length} 🌍
+                    </span>
+                </div>
+
+                <div class="flex flex-col md:flex-row items-stretch justify-between gap-3 pt-2">
+                    ${stepsHTML}
+                </div>
+            `;
+        }
+
         window.speakLessonContent = function() {
             if ('speechSynthesis' in window) {
                 window.speechSynthesis.cancel();
@@ -1111,12 +1910,23 @@
         };
 
         function checkStudentNameState() {
+            const nameStep = document.getElementById('studentNameStep');
+            const playStep = document.getElementById('quizPlayStep');
+            const completeStep = document.getElementById('quizCompleteStep');
+
             if (!currentStudentName) {
-                document.getElementById('studentNameStep').classList.remove('hidden');
-                document.getElementById('quizPlayStep').classList.add('hidden');
+                nameStep.classList.remove('hidden');
+                playStep.classList.add('hidden');
+                completeStep.classList.add('hidden');
+            } else if (isQuizCompleted) {
+                nameStep.classList.add('hidden');
+                playStep.classList.add('hidden');
+                renderQuizCompleteView();
+                completeStep.classList.remove('hidden');
             } else {
-                document.getElementById('studentNameStep').classList.add('hidden');
-                document.getElementById('quizPlayStep').classList.remove('hidden');
+                nameStep.classList.add('hidden');
+                completeStep.classList.add('hidden');
+                playStep.classList.remove('hidden');
                 document.getElementById('challengeStudentGreeting').innerText = `بالتوفيق يا بطل/بطلة: ${currentStudentName} ⭐`;
                 renderQuizQuestion();
             }
@@ -1127,6 +1937,10 @@
             const inputVal = document.getElementById('studentNameInput').value.trim();
             if (inputVal) {
                 currentStudentName = inputVal;
+                studentStars = 0;
+                quizAnswers = {};
+                activeQuizQIdx = 0;
+                isQuizCompleted = false;
                 document.getElementById('activeStudentBadge').classList.remove('hidden');
                 document.getElementById('displayStudentName').innerText = currentStudentName;
                 document.getElementById('displayStudentStars').innerText = `${studentStars} نجمة ⭐`;
@@ -1137,104 +1951,54 @@
         };
 
         window.resetStudentName = function() {
+            clearAutoCertTimer();
             currentStudentName = '';
+            studentStars = 0;
+            quizAnswers = {};
+            activeQuizQIdx = 0;
+            isQuizCompleted = false;
             document.getElementById('studentNameInput').value = '';
             document.getElementById('activeStudentBadge').classList.add('hidden');
             checkStudentNameState();
         };
 
-        window.toggleTeacherMode = function() {
-            isTeacherModeActive = !isTeacherModeActive;
-            const btn = document.getElementById('teacherModeToggleBtn');
-            const btnText = document.getElementById('teacherModeBtnText');
-            if (isTeacherModeActive) {
-                btn.className = 'inline-flex items-center gap-2 bg-emerald-600 text-white hover:bg-emerald-700 font-black text-xs px-4 py-2.5 rounded-2xl shadow-md transition-all font-cairo';
-                btnText.innerText = 'وضع المعلمة (مفعل 🔓)';
+        window.restartCurrentLessonQuiz = function() {
+            clearAutoCertTimer();
+            quizAnswers = {};
+            activeQuizQIdx = 0;
+            isQuizCompleted = false;
+            checkStudentNameState();
+        };
+
+        function updateQuizNavAndProgress() {
+            const lesson = scienceLessons[activeLessonIdx];
+            const stats = getLessonQuizStats();
+            const progressPercent = stats.total > 0 ? Math.round((stats.answered / stats.total) * 100) : 0;
+
+            document.getElementById('quizCounterProgress').innerText = `سؤال ${activeQuizQIdx + 1} من ${stats.total} (تم حل ${stats.answered})`;
+            document.getElementById('quizProgressBar').style.width = `${progressPercent}%`;
+
+            const prevBtn = document.getElementById('prevQBtn');
+            const nextBtn = document.getElementById('nextQBtn');
+            const readyBanner = document.getElementById('quizReadyCertBanner');
+
+            prevBtn.disabled = activeQuizQIdx === 0;
+
+            if (stats.allAnswered) {
+                readyBanner.classList.remove('hidden');
+                nextBtn.disabled = false;
+                nextBtn.innerHTML = 'عرض الشهادة الآن <i class="fa-solid fa-award mr-1"></i>';
+                nextBtn.className = 'px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-white text-xs font-black shadow-md hover:shadow-lg transition-all';
             } else {
-                btn.className = 'inline-flex items-center gap-2 bg-purple-100 text-brand-purple hover:bg-purple-200 font-black text-xs px-4 py-2.5 rounded-2xl shadow-sm transition-all font-cairo';
-                btnText.innerText = 'وضع تحكم المعلمة 👩‍🏫';
-            }
-            renderLeaderboard();
-        };
-
-        window.openEditHeroModal = function(name, stars) {
-            document.getElementById('editHeroOriginalName').value = name;
-            document.getElementById('editHeroNameInput').value = name;
-            document.getElementById('editHeroStarsInput').value = stars;
-            document.getElementById('editHeroModal').classList.remove('hidden');
-        };
-
-        window.closeEditHeroModal = function() {
-            document.getElementById('editHeroModal').classList.add('hidden');
-        };
-
-        window.saveHeroEdit = async function(e) {
-            e.preventDefault();
-            const originalName = document.getElementById('editHeroOriginalName').value;
-            const newName = document.getElementById('editHeroNameInput').value.trim();
-            const newStars = parseInt(document.getElementById('editHeroStarsInput').value) || 0;
-
-            if (!newName) return;
-
-            // If name changed, delete old entry if cloud/local
-            if (originalName.toLowerCase() !== newName.toLowerCase()) {
-                await deleteHeroRecord(originalName);
-            }
-
-            let hero = heroesLeaderboard.find(h => h.name.toLowerCase() === originalName.toLowerCase() || h.name.toLowerCase() === newName.toLowerCase());
-            if (hero) {
-                hero.name = newName;
-                hero.stars = newStars;
-                hero.score = newStars;
-            } else {
-                heroesLeaderboard.push({ name: newName, stars: newStars, score: newStars });
-            }
-
-            heroesLeaderboard.sort((a, b) => b.stars - a.stars);
-            try {
-                localStorage.setItem('academy_heroes_data', JSON.stringify(heroesLeaderboard));
-            } catch(e) {}
-
-            if (db && currentUser) {
-                try {
-                    const oldId = btoa(encodeURIComponent(originalName.toLowerCase())).replace(/=/g, '');
-                    if (originalName.toLowerCase() !== newName.toLowerCase()) {
-                        await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'heroes', oldId));
-                    }
-                    const newId = btoa(encodeURIComponent(newName.toLowerCase())).replace(/=/g, '');
-                    await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'heroes', newId), {
-                        name: newName,
-                        stars: newStars,
-                        score: newStars,
-                        updatedAt: Date.now()
-                    }, { merge: true });
-                } catch(err) {
-                    console.error("Cloud edit error:", err);
-                }
-            }
-
-            closeEditHeroModal();
-            renderLeaderboard();
-        };
-
-        window.deleteHeroRecordPrompt = async function(name) {
-            if (confirm(`هل أنتِ متأكدة من حذف البطل/البطلة "${name}" من القائمة؟`)) {
-                await deleteHeroRecord(name);
-                heroesLeaderboard = heroesLeaderboard.filter(h => h.name.toLowerCase() !== name.toLowerCase());
-                try {
-                    localStorage.setItem('academy_heroes_data', JSON.stringify(heroesLeaderboard));
-                } catch(e){}
-                renderLeaderboard();
-            }
-        };
-
-        async function deleteHeroRecord(name) {
-            if (db && currentUser) {
-                try {
-                    const studentDocId = btoa(encodeURIComponent(name.toLowerCase())).replace(/=/g, '');
-                    await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'heroes', studentDocId));
-                } catch(e) {
-                    console.error("Cloud delete error:", e);
+                readyBanner.classList.add('hidden');
+                if (activeQuizQIdx === lesson.quiz.length - 1) {
+                    nextBtn.disabled = false;
+                    nextBtn.innerHTML = 'الأسئلة المتبقية <i class="fa-solid fa-rotate-right mr-1"></i>';
+                    nextBtn.className = 'px-5 py-2.5 rounded-xl bg-brand-orange text-white text-xs font-bold shadow-md hover:opacity-90';
+                } else {
+                    nextBtn.disabled = false;
+                    nextBtn.innerHTML = 'التالي <i class="fa-solid fa-arrow-left mr-1"></i>';
+                    nextBtn.className = 'px-5 py-2.5 rounded-xl bg-brand-purple text-white text-xs font-bold shadow-md hover:bg-indigo-700';
                 }
             }
         }
@@ -1242,9 +2006,9 @@
         function renderQuizQuestion() {
             const lesson = scienceLessons[activeLessonIdx];
             const q = lesson.quiz[activeQuizQIdx];
+            const savedAnswer = quizAnswers[activeQuizQIdx];
 
             document.getElementById('quizBadgeUnit').innerText = lesson.title;
-            document.getElementById('quizCounterProgress').innerText = `سؤال ${activeQuizQIdx + 1} من ${lesson.quiz.length}`;
             document.getElementById('quizQuestionText').innerText = q.question;
 
             const feedback = document.getElementById('quizFeedbackBox');
@@ -1261,20 +2025,49 @@
                     <span>${opt}</span>
                     <i class="fa-regular fa-circle text-slate-300 text-base"></i>
                 `;
+
+                if (savedAnswer) {
+                    btn.disabled = true;
+                    if (i === savedAnswer.selectedIdx && savedAnswer.isCorrect) {
+                        btn.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-900');
+                        btn.querySelector('i').className = 'fa-solid fa-circle-check text-emerald-600 text-lg';
+                    } else if (i === savedAnswer.selectedIdx && !savedAnswer.isCorrect) {
+                        btn.classList.add('bg-rose-100', 'border-rose-400', 'text-rose-900');
+                        btn.querySelector('i').className = 'fa-solid fa-circle-xmark text-rose-500 text-lg';
+                    } else if (!savedAnswer.isCorrect && i === q.correct) {
+                        btn.classList.add('bg-emerald-50', 'border-emerald-400', 'text-emerald-800');
+                        btn.querySelector('i').className = 'fa-solid fa-circle-check text-emerald-500 text-lg';
+                    }
+                }
+
                 optionsContainer.appendChild(btn);
             });
 
-            document.getElementById('prevQBtn').disabled = activeQuizQIdx === 0;
-            document.getElementById('nextQBtn').disabled = activeQuizQIdx === lesson.quiz.length - 1;
+            if (savedAnswer) {
+                if (savedAnswer.isCorrect) {
+                    feedback.className = 'p-4 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-2 bg-emerald-100 text-emerald-900 border border-emerald-300';
+                    feedback.innerHTML = `<i class="fa-solid fa-star text-amber-500 text-xl"></i> <span>ممتاز يا بطل (${currentStudentName})! ${q.explain} (+10 نجوم ⭐)</span>`;
+                } else {
+                    feedback.className = 'p-4 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-2 bg-rose-50 text-rose-800 border border-rose-200';
+                    feedback.innerHTML = `<i class="fa-solid fa-circle-info text-rose-500 text-lg"></i> <span>إجابة خاطئة يا بطل (${currentStudentName})، الإجابة الصحيحة محددة بالأخضر.</span>`;
+                }
+            }
+
+            updateQuizNavAndProgress();
         }
 
         function handleAnswerOption(selectedIdx, correctIdx, explain, clickedBtn) {
+            if (quizAnswers[activeQuizQIdx]) return;
+
+            const isCorrect = selectedIdx === correctIdx;
+            quizAnswers[activeQuizQIdx] = { selectedIdx, isCorrect };
+
             const options = document.querySelectorAll('#quizOptionsList button');
             const feedback = document.getElementById('quizFeedbackBox');
 
             options.forEach(b => b.disabled = true);
 
-            if (selectedIdx === correctIdx) {
+            if (isCorrect) {
                 clickedBtn.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-900');
                 clickedBtn.querySelector('i').className = 'fa-solid fa-circle-check text-emerald-600 text-lg';
 
@@ -1284,7 +2077,6 @@
                 studentStars += 10;
                 document.getElementById('displayStudentStars').innerText = `${studentStars} نجمة ⭐`;
                 
-                recordStudentAchievement(currentStudentName, 10);
                 triggerConfetti();
                 playTone(650);
             } else {
@@ -1292,196 +2084,91 @@
                 clickedBtn.querySelector('i').className = 'fa-solid fa-circle-xmark text-rose-500 text-lg';
 
                 options[correctIdx].classList.add('bg-emerald-50', 'border-emerald-400', 'text-emerald-800');
+                options[correctIdx].querySelector('i').className = 'fa-solid fa-circle-check text-emerald-500 text-lg';
 
                 feedback.className = 'p-4 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-2 bg-rose-50 text-rose-800 border border-rose-200';
-                feedback.innerHTML = `<i class="fa-solid fa-circle-info text-rose-500 text-lg"></i> <span>حاول مرة أخرى يا بطل (${currentStudentName})! الإجابة الصحيحة محددة بالأخضر.</span>`;
+                feedback.innerHTML = `<i class="fa-solid fa-circle-info text-rose-500 text-lg"></i> <span>حاول مرة أخرى في التحدي القادم يا بطل (${currentStudentName})! الإجابة الصحيحة محددة بالأخضر.</span>`;
                 playTone(280);
+            }
+
+            updateQuizNavAndProgress();
+
+            const stats = getLessonQuizStats();
+            if (stats.allAnswered) {
+                clearAutoCertTimer();
+                autoCertTimer = setTimeout(() => {
+                    window.finishQuizAndShowCertificate();
+                }, 1300);
             }
         }
 
         window.changeQuizQuestion = function(dir) {
             const lesson = scienceLessons[activeLessonIdx];
-            if (activeQuizQIdx + dir >= 0 && activeQuizQIdx + dir < lesson.quiz.length) {
-                activeQuizQIdx += dir;
+            const stats = getLessonQuizStats();
+
+            if (dir === 1) {
+                if (stats.allAnswered) {
+                    window.finishQuizAndShowCertificate();
+                    return;
+                }
+                if (activeQuizQIdx === lesson.quiz.length - 1) {
+                    const firstUnanswered = lesson.quiz.findIndex((_, i) => !quizAnswers[i]);
+                    if (firstUnanswered !== -1) {
+                        activeQuizQIdx = firstUnanswered;
+                        renderQuizQuestion();
+                    }
+                    return;
+                }
+                activeQuizQIdx += 1;
+                renderQuizQuestion();
+            } else if (dir === -1 && activeQuizQIdx > 0) {
+                activeQuizQIdx -= 1;
                 renderQuizQuestion();
             }
         };
 
-        async function recordStudentAchievement(name, addedStars) {
-            let existing = heroesLeaderboard.find(h => h.name.toLowerCase() === name.toLowerCase());
-            let newStars = addedStars;
-            if (existing) {
-                existing.stars = (existing.stars || 0) + addedStars;
-                existing.score = existing.stars;
-                newStars = existing.stars;
-            } else {
-                existing = {
-                    name: name,
-                    score: addedStars,
-                    stars: addedStars,
-                    medal: '⭐ بطل مشارك'
-                };
-                heroesLeaderboard.push(existing);
-            }
-
-            heroesLeaderboard.sort((a, b) => b.stars - a.stars);
-            renderLeaderboard();
-
-            if (db && currentUser) {
-                try {
-                    const studentDocId = btoa(encodeURIComponent(name.trim().toLowerCase())).replace(/=/g, '');
-                    const heroDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'heroes', studentDocId);
-                    await setDoc(heroDocRef, {
-                        name: name.trim(),
-                        stars: newStars,
-                        score: newStars,
-                        updatedAt: Date.now()
-                    }, { merge: true });
-                } catch (err) {
-                    console.error("Cloud update error:", err);
-                }
-            }
+        function renderQuizCompleteView() {
+            const lesson = scienceLessons[activeLessonIdx];
+            const stats = getLessonQuizStats();
+            document.getElementById('completeStudentTitle').innerText = `أحسنت يا بطل/بطلة: ${currentStudentName || 'بطل العلوم'}!`;
+            document.getElementById('completeLessonDesc').innerText = `أنهيت تحدي درس "${lesson.title}" بنجاح، وشهادتك جاهزة الآن للعرض والطباعة.`;
+            document.getElementById('completeCorrectScore').innerText = `${stats.correct} من ${stats.total}`;
+            document.getElementById('completeStarsScore').innerText = `${stats.stars} ⭐`;
         }
 
-        function renderLeaderboard() {
-            const podiumContainer = document.getElementById('topHeroesPodium');
-            const fullListContainer = document.getElementById('fullHeroesList');
-
-            if (!podiumContainer || !fullListContainer) return;
-
-            podiumContainer.innerHTML = '';
-            fullListContainer.innerHTML = '';
-
-            if (!heroesLeaderboard || heroesLeaderboard.length === 0) {
-                podiumContainer.className = 'block pt-2';
-                podiumContainer.innerHTML = `
-                    <div class="bg-amber-50/60 border-2 border-dashed border-amber-300 rounded-3xl p-8 text-center space-y-3">
-                        <div class="w-16 h-16 bg-white text-amber-500 rounded-full flex items-center justify-center text-3xl mx-auto shadow-sm">
-                            ⭐
-                        </div>
-                        <h4 class="font-black text-slate-800 text-lg font-cairo">لا يوجد متميزين مسجلين بعد!</h4>
-                        <p class="text-xs sm:text-sm text-slate-500 max-w-md mx-auto leading-relaxed">
-                            كن أول بطل/بطلة يقدم إجابات صحيحة في التحديات، وسيتم إدراج اسمك وتتويجك في لوحة المتميزين المباشرة الخاصة بـ <span class="font-bold text-brand-purple">المعلمة فاتن اليامي</span>!
-                        </p>
-                        <button onclick="switchTab('quiz')" class="mt-2 inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-brand-purple to-indigo-600 text-white font-bold text-xs rounded-xl shadow-md hover:shadow-lg transition-transform active:scale-95 font-cairo">
-                            <i class="fa-solid fa-play"></i>
-                            <span>ابدأ التحدي لتصبح الأول!</span>
-                        </button>
-                    </div>
-                `;
-
-                fullListContainer.innerHTML = `
-                    <p class="text-center text-slate-400 text-xs py-4">القائمة خالية حالياً.. انتظروا أبطالنا الصغار! 🚀</p>
-                `;
-                return;
-            }
-
-            podiumContainer.className = 'grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2';
-
-            const top3 = heroesLeaderboard.slice(0, 3);
-            const podiumStyles = [
-                { border: 'border-yellow-400', bg: 'from-yellow-100 to-amber-200', text: 'text-amber-900', crown: '👑 المركز الأول', icon: '👦' },
-                { border: 'border-amber-300', bg: 'from-amber-50 to-amber-100', text: 'text-amber-800', crown: '🥈 المركز الثاني', icon: '👧' },
-                { border: 'border-orange-300', bg: 'from-orange-50 to-orange-100', text: 'text-orange-800', crown: '🥉 المركز الثالث', icon: '👦' }
-            ];
-
-            top3.forEach((hero, i) => {
-                const style = podiumStyles[i] || podiumStyles[2];
-                const card = document.createElement('div');
-                card.className = `gradient-to-b ${style.bg} bg-white border-2 ${style.border} rounded-3xl p-4 text-center relative shadow-sm transform hover:-translate-y-1 transition-transform`;
-                
-                let teacherActionsTop = '';
-                if (isTeacherModeActive) {
-                    teacherActionsTop = `
-                        <div class="absolute top-2 left-2 flex gap-1 z-10">
-                            <button onclick="openEditHeroModal('${hero.name.replace(/'/g, "\\'")}', ${hero.stars})" class="w-7 h-7 rounded-lg bg-indigo-500 hover:bg-indigo-600 text-white text-xs flex items-center justify-center shadow" title="تعديل">
-                                <i class="fa-solid fa-pen"></i>
-                            </button>
-                            <button onclick="deleteHeroRecordPrompt('${hero.name.replace(/'/g, "\\'")}')" class="w-7 h-7 rounded-lg bg-rose-500 hover:bg-rose-600 text-white text-xs flex items-center justify-center shadow" title="حذف">
-                                <i class="fa-solid fa-trash"></i>
-                            </button>
-                        </div>
-                    `;
-                }
-
-                card.innerHTML = `
-                    ${teacherActionsTop}
-                    <span class="bg-white/90 text-slate-800 text-[10px] font-black px-2.5 py-0.5 rounded-full shadow-sm block mb-2 font-cairo">${style.crown}</span>
-                    <div class="w-14 h-14 rounded-full bg-white border-2 border-amber-300 mx-auto mb-2 flex items-center justify-center text-2xl shadow-sm">
-                        ${style.icon}
-                    </div>
-                    <h4 class="font-bold font-cairo text-slate-900 text-sm truncate">${hero.name}</h4>
-                    <span class="text-xs font-black ${style.text} block mt-1">⭐ ${hero.stars} نجمة</span>
-                `;
-                podiumContainer.appendChild(card);
-            });
-
-            heroesLeaderboard.forEach((hero, index) => {
-                const item = document.createElement('div');
-                item.className = 'flex items-center justify-between p-3.5 bg-slate-50 rounded-2xl hover:bg-slate-100 transition-colors border border-slate-100';
-                
-                let teacherActionsRow = '';
-                if (isTeacherModeActive) {
-                    teacherActionsRow = `
-                        <div class="flex items-center gap-1.5 mr-2">
-                            <button onclick="openEditHeroModal('${hero.name.replace(/'/g, "\\'")}', ${hero.stars})" class="w-7 h-7 rounded-lg bg-indigo-500 hover:bg-indigo-600 text-white text-xs flex items-center justify-center shadow" title="تعديل">
-                                <i class="fa-solid fa-pen"></i>
-                            </button>
-                            <button onclick="deleteHeroRecordPrompt('${hero.name.replace(/'/g, "\\'")}')" class="w-7 h-7 rounded-lg bg-rose-500 hover:bg-rose-600 text-white text-xs flex items-center justify-center shadow" title="حذف">
-                                <i class="fa-solid fa-trash"></i>
-                            </button>
-                        </div>
-                    `;
-                }
-
-                item.innerHTML = `
-                    <div class="flex items-center gap-3">
-                        <span class="font-black text-xs text-slate-400 w-5">#${index + 1}</span>
-                        <span class="text-lg">🎓</span>
-                        <span class="font-bold text-slate-800 text-xs sm:text-sm font-cairo">${hero.name}</span>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <span class="text-xs font-bold text-brand-purple bg-purple-50 px-3 py-1 rounded-full">⭐ ${hero.stars} نجمة</span>
-                        ${teacherActionsRow}
-                    </div>
-                `;
-                fullListContainer.appendChild(item);
-            });
-        }
-
-        window.openResetConfirmModal = function() {
-            document.getElementById('resetConfirmModal').classList.remove('hidden');
-        };
-
-        window.closeResetConfirmModal = function() {
-            document.getElementById('resetConfirmModal').classList.add('hidden');
-        };
-
-        window.executeResetLeaderboard = async function() {
-            heroesLeaderboard = [];
-            try {
-                localStorage.removeItem('academy_heroes_data');
-            } catch(e){}
-            renderLeaderboard();
-            window.closeResetConfirmModal();
-
-            if (db && currentUser) {
-                try {
-                    const heroesCol = collection(db, 'artifacts', appId, 'public', 'data', 'heroes');
-                    const snapshot = await getDocs(heroesCol);
-                    snapshot.forEach(async (d) => {
-                        await deleteDoc(d.ref);
-                    });
-                } catch(e) {
-                    console.error("Cloud reset error:", e);
-                }
-            }
+        window.finishQuizAndShowCertificate = function() {
+            clearAutoCertTimer();
+            isQuizCompleted = true;
+            document.getElementById('quizPlayStep').classList.add('hidden');
+            renderQuizCompleteView();
+            document.getElementById('quizCompleteStep').classList.remove('hidden');
+            window.openCertificateModal();
         };
 
         window.openCertificateModal = function() {
-            const certName = currentStudentName || (heroesLeaderboard.length > 0 ? heroesLeaderboard[0].name : 'بطل/بطلة العلوم');
-            document.getElementById('certStudentName').innerText = certName;
+            const lesson = scienceLessons[activeLessonIdx];
+            const stats = getLessonQuizStats();
+            const ratio = stats.total > 0 ? stats.correct / stats.total : 1;
+
+            document.getElementById('certStudentName').innerText = currentStudentName || 'بطل/بطلة العلوم';
+            document.getElementById('certLessonTitle').innerText = lesson.title;
+            document.getElementById('certPraiseText').innerText = ratio >= 0.8
+                ? 'نظير التميز والتفوق العلمي الباهر في إتمام تحدي درس:'
+                : 'نظير المشاركة والاجتهاد الرائع في إتمام تحدي درس:';
+            document.getElementById('certScoreSummary').innerText = `بإجمالي ${stats.stars} نجمة ⭐ (${stats.correct} من ${stats.total} إجابات صحيحة)`;
+
+            try {
+                document.getElementById('certDate').innerText = new Date().toLocaleDateString('ar-SA', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                });
+            } catch (e) {
+                document.getElementById('certDate').innerText = new Date().toISOString().split('T')[0];
+            }
+
             document.getElementById('certificateModal').classList.remove('hidden');
+            triggerConfetti();
         };
 
         window.closeCertificateModal = function() {
@@ -1507,8 +2194,8 @@
         function triggerConfetti() {
             if (typeof confetti === 'function') {
                 confetti({
-                    particleCount: 60,
-                    spread: 70,
+                    particleCount: 70,
+                    spread: 75,
                     origin: { y: 0.6 }
                 });
             }
@@ -1517,8 +2204,6 @@
         window.addEventListener('DOMContentLoaded', () => {
             renderSidebarLessonsList();
             loadLessonView(0);
-            renderLeaderboard();
-            initFirebase();
         });
     </script>
 </body>
